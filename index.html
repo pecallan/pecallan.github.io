@@ -1,560 +1,195 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Padget Callan's academic, research and data visualisation portfolio.">
-    <title>Padget Callan | Portfolio</title>
-
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        
-        html {
-            scroll-behavior: smooth;
-        }
-
-        body {
-            font-family: Arial, Helvetica, sans-serif;
-            background: #f8f8f5;
-            color: #263447;
-            line-height: 1.7;
-        }
-
-        :root {
-            --navy: #172b46;
-            --blue: #607d9b;
-            --muted: #687587;
-            --cream: #f8f8f5;
-            --white: #ffffff;
-            --border: #e3e6e9;
-        }
-
-        a {
-            color: inherit;
-        }
-
-        .container {
-            width: 88%;
-            max-width: 1100px;
-            margin: auto;
-        }
-
-        /* Navigation */
-        nav {
-            background: var(--white);
-            border-bottom: 1px solid var(--border);
-            position: sticky;
-            top: 0;
-            z-index: 10;
-        }
-
-        .nav-content {
-            min-height: 72px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 20px;
-        }
-
-        .logo {
-            color: var(--navy);
-            font-size: 19px;
-            font-weight: bold;
-            letter-spacing: 0.5px;
-            text-decoration: none;
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 27px;
-            flex-wrap: wrap;
-        }
-
-        .nav-links a {
-            color: var(--muted);
-            font-size: 13px;
-            text-decoration: none;
-        }
-
-        .nav-links a:hover {
-            color: var(--blue);
-        }
-
-        /* Introduction */
-        .hero {
-            padding: 105px 0 100px;
-            background: var(--navy);
-            color: var(--white);
-        }
-
-        .eyebrow {
-            color: #b9c9d9;
-            font-size: 12px;
-            font-weight: bold;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            margin-bottom: 18px;
-        }
-
-        .hero h1 {
-            font-family: Georgia, serif;
-            font-size: clamp(42px, 7vw, 66px);
-            font-weight: normal;
-            line-height: 1.15;
-            max-width: 750px;
-            margin-bottom: 22px;
-        }
-
-        .hero p {
-            color: #dce4ed;
-            font-size: 17px;
-            max-width: 650px;
-            margin-bottom: 30px;
-        }
-
-        .hero-link {
-            display: inline-block;
-            padding: 11px 22px;
-            border: 1px solid #c5d2df;
-            border-radius: 3px;
-            color: white;
-            text-decoration: none;
-            font-size: 13px;
-        }
-
-        .hero-link:hover {
-            background: white;
-            color: var(--navy);
-        }
-
-        /* Introduction with headshot */
-        .hero-inner {
-            display: grid;
-            grid-template-columns: 1.4fr 1fr;
-            align-items: center;
-            gap: 60px;
-        }
-
-        .hero-inner h1 {
-            font-size: clamp(38px, 5vw, 56px);
-        }
-
-        .hero-photo {
-            justify-self: end;
-            width: 100%;
-            max-width: 360px;
-        }
-
-        .hero-photo img {
-            display: block;
-            width: 100%;
-            height: 400px;
-            object-fit: cover;
-            object-position: center 80%;
-            border-radius: 5px;
-            border: 1px solid rgba(255, 255, 255, 0.25);
-            box-shadow: 14px 14px 0 rgba(185, 201, 217, 0.18);
-        }
-
-        /* General sections */
-        section {
-            padding: 75px 0;
-            scroll-margin-top: 75px;
-        }
-
-        .section-label {
-            color: var(--blue);
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            font-size: 11px;
-            font-weight: bold;
-            margin-bottom: 10px;
-        }
-
-        h2 {
-            color: var(--navy);
-            font-family: Georgia, serif;
-            font-size: 34px;
-            font-weight: normal;
-            margin-bottom: 25px;
-        }
-
-        .section-intro {
-            color: var(--muted);
-            max-width: 720px;
-            margin-bottom: 30px;
-        }
-
-        /* About */
-        .about-text {
-            max-width: 800px;
-            font-size: 16px;
-        }
-
-        /* Education and experience cards */
-        .card-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 20px;
-        }
-
-        .card {
-            background: var(--white);
-            border: 1px solid var(--border);
-            border-radius: 5px;
-            padding: 27px;
-        }
-
-        .card h3 {
-            color: var(--navy);
-            font-size: 18px;
-            margin-bottom: 7px;
-        }
-
-        .card .subtitle {
-            color: var(--blue);
-            font-size: 13px;
-            font-weight: bold;
-            margin-bottom: 13px;
-        }
-
-        .card p {
-            color: var(--muted);
-            font-size: 14px;
-        }
-
-        /* Alternate section background */
-        .alternate {
-            background: #eef1f3;
-        }
-
-        /* Projects */
-        .project-card {
-            background: var(--white);
-            border: 1px solid var(--border);
-            border-radius: 5px;
-            overflow: hidden;
-            max-width: 720px;
-        }
-
-        .project-top {
-            background: #e8edf1;
-            padding: 35px;
-            color: var(--navy);
-        }
-
-        .project-top span {
-            font-size: 12px;
-            letter-spacing: 1.5px;
-            text-transform: uppercase;
-            color: var(--blue);
-            font-weight: bold;
-        }
-
-        .project-top h3 {
-            font-family: Georgia, serif;
-            font-size: 25px;
-            margin-top: 10px;
-            font-weight: normal;
-        }
-
-        .project-details {
-            padding: 28px 35px;
-        }
-
-        .project-details p {
-            color: var(--muted);
-            font-size: 14px;
-            margin-bottom: 20px;
-        }
-
-        .project-link {
-            display: inline-block;
-            color: var(--navy);
-            font-size: 13px;
-            font-weight: bold;
-            text-decoration: none;
-            border-bottom: 1px solid var(--blue);
-            padding-bottom: 4px;
-        }
-
-        .project-link:hover {
-            color: var(--blue);
-        }
-
-        /* Research interests */
-        .interest-list {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 12px;
-        }
-
-        .interest-list span {
-            background: white;
-            border: 1px solid var(--border);
-            border-radius: 3px;
-            padding: 10px 17px;
-            color: var(--navy);
-            font-size: 13px;
-        }
-
-        /* Footer */
-        footer {
-            background: var(--navy);
-            color: #dce4ed;
-            text-align: center;
-            padding: 30px 15px;
-            font-size: 12px;
-        }
-
-        @media (max-width: 650px) {
-            .nav-content {
-                padding: 15px 0;
-                align-items: flex-start;
-                flex-direction: column;
-            }
-
-            .nav-links {
-                gap: 14px;
-            }
-
-            .hero {
-                padding: 75px 0;
-            }
-
-            .hero-inner {
-                grid-template-columns: 1fr;
-                gap: 40px;
-            }
-
-            .hero-photo {
-                order: -1;
-                justify-self: start;
-                max-width: 220px;
-            }
-
-            section {
-                padding: 55px 0;
-            }
-        }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Padget Callan — psychology, people analytics, research and data.">
+  <meta name="theme-color" content="#f7f8fa">
+  <title>Padget Callan | People, Psychology & Data</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
-
-    <nav>
-        <div class="container nav-content">
-            <a class="logo" href="#home">PADGET CALLAN</a>
-
-            <div class="nav-links">
-                <a href="#about">About</a>
-                <a href="#education">Education</a>
-                <a href="#experience">Experience</a>
-                <a href="#projects">Projects</a>
-                <a href="#research">Research</a>
-            </div>
-        </div>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="wordmark" href="#top" aria-label="Padget Callan home">PC<span>.</span></a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" class="site-nav" aria-label="Main navigation">
+      <a href="#about">About</a>
+      <a href="#work">Selected work</a>
+      <a href="#experience">Experience</a>
+      <a href="#research">Research</a>
+      <a class="nav-contact" href="#contact">Get in touch <span aria-hidden="true">↗</span></a>
     </nav>
+  </header>
 
-    <header class="hero" id="home">
-        <div class="container hero-inner">
-            <div class="hero-text">
-                <p class="eyebrow">People Analytics · Psychology · Research</p>
-
-                <h1>Understanding people. Exploring data. Creating impact.</h1>
-
-                <p>
-                    Hello, I'm Padget Callan, a postgraduate student at
-                    UCL studying People Analytics and Human-Centric
-                    Management, with an academic background in psychology.
-                </p>
-
-                <a class="hero-link" href="#about">Discover my work ↓</a>
-            </div>
-
-            <figure class="hero-photo">
-                <img src="./images/headshot.JPG"
-                     alt="Portrait of Padget Callan"
-                     class="profile-picture">
-            </figure>
+  <main id="main">
+    <section class="hero section-wrap" id="top">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-line"></span> Psychology · People · Data</p>
+        <h1>Understanding people.<br><em>Making insight useful.</em></h1>
+        <p class="hero-intro">I'm Padget, a psychology graduate and UCL postgraduate student interested in how behavioural research, data and technology can help us understand people and improve the world of work.</p>
+        <div class="hero-actions">
+          <a class="button button-dark" href="#work">Explore my work <span aria-hidden="true">↘</span></a>
+          <a class="text-link" href="https://www.linkedin.com/in/padget-callan/" target="_blank" rel="noreferrer">Connect on LinkedIn <span aria-hidden="true">↗</span></a>
         </div>
-    </header>
+        <p class="hero-note">Currently exploring people analytics, organisational behaviour and data storytelling.</p>
+      </div>
+      <div class="hero-visual">
+        <div class="portrait-frame">
+          <!-- Replace this initials placeholder with your own photo: save it as assets/padget-photo.jpg -->
+          <img class="portrait-photo" src="assets/padget-photo.jpg" alt="Portrait of Padget Callan" onerror="this.style.display='none'; document.querySelector('.portrait-placeholder').style.display='grid';">
+          <div class="portrait-placeholder" aria-label="Photo placeholder">PC</div>
+          <div class="portrait-caption"><span class="caption-dot"></span> Curious by nature. People-focused by design.</div>
+        </div>
+        <div class="floating-note note-top"><span class="note-number">01</span><span>Human-centred<br>thinking</span></div>
+        <div class="floating-note note-bottom"><span class="note-number">02</span><span>Evidence-led<br>curiosity</span></div>
+      </div>
+    </section>
 
-    <main>
+    <section class="intro-band">
+      <div class="section-wrap intro-band-inner">
+        <p class="eyebrow">A multidisciplinary perspective</p>
+        <p>Bringing together <strong>psychology</strong>, <strong>research</strong> and <strong>analytical thinking</strong> to turn questions about people into clearer, more meaningful insights.</p>
+      </div>
+    </section>
 
-        <section id="about">
-            <div class="container">
-                <p class="section-label">01 / About</p>
-                <h2>A little about me</h2>
+    <section class="section-wrap section" id="about">
+      <div class="section-heading">
+        <p class="eyebrow">01 / About</p>
+        <h2>People are at the centre<br>of the questions I ask.</h2>
+      </div>
+      <div class="about-grid">
+        <div class="about-main">
+          <p class="large-copy">My background is in psychology, and I'm interested in what happens when an understanding of human behaviour meets thoughtful analysis.</p>
+          <p>Through academic coaching, research and postgraduate study, I've developed an appreciation for asking good questions, communicating complex ideas clearly and using evidence to inform decisions. I'm particularly interested in how organisations can use data responsibly while keeping the human experience in view.</p>
+          <p>Outside of the analytical side, I enjoy learning, exploring new places and finding connections between ideas that might initially seem unrelated.</p>
+        </div>
+        <aside class="interest-card">
+          <p class="eyebrow">Things I keep coming back to</p>
+          <ul class="interest-list">
+            <li><span>↗</span> Human behaviour & motivation</li>
+            <li><span>↗</span> People analytics & employee experience</li>
+            <li><span>↗</span> Research and evidence-based practice</li>
+            <li><span>↗</span> Learning, development & student success</li>
+            <li><span>↗</span> The future of work</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
 
-                <p class="about-text">
-                    I am interested in understanding how people,
-                    behaviour and organisational practices intersect.
-                    My background in Psychology, alongside my studies
-                    in Women's Studies and English, has shaped my
-                    interest in individual experiences, representation
-                    and inclusive environments.
-
-                    <br><br>
-
-                    Through my academic, research and professional
-                    experiences, I have developed an appreciation for
-                    combining people-focused perspectives with
-                    evidence-based approaches to problem-solving.
-                    I am particularly interested in how data and
-                    behavioural insights can inform better decisions
-                    and more human-centred organisations.
-                </p>
+    <section class="section section-tint" id="work">
+      <div class="section-wrap">
+        <div class="section-heading heading-row">
+          <div><p class="eyebrow">02 / Selected work</p><h2>Curiosity, put into practice.</h2></div>
+          <p class="heading-aside">A growing collection of projects exploring data, research and real-world questions.</p>
+        </div>
+        <div class="project-grid">
+          <article class="project-card project-featured">
+            <div class="project-art art-chart" aria-hidden="true">
+              <div class="chart-label">BIG MAC INDEX / 2026</div>
+              <div class="chart-bars"><i style="--bar:88%"></i><i style="--bar:72%"></i><i style="--bar:64%"></i><i style="--bar:52%"></i><i style="--bar:39%"></i></div>
+              <div class="chart-axis"><span>Relative price comparison</span><span>01—05</span></div>
             </div>
-        </section>
-
-        <section class="alternate" id="education">
-            <div class="container">
-                <p class="section-label">02 / Education</p>
-                <h2>Academic background</h2>
-
-                <div class="card-grid">
-                    <div class="card">
-                        <h3>University College London</h3>
-                        <p class="subtitle">
-                            MSc People Analytics and Human-Centric Management
-                        </p>
-                        <p>
-                            Postgraduate study exploring people analytics,
-                            organisational behaviour and human-centred
-                            approaches to management.
-                        </p>
-                    </div>
-
-                    <div class="card">
-                        <h3>Washington State University</h3>
-                        <p class="subtitle">
-                            BS Psychology · Magna Cum Laude
-                        </p>
-                        <p>
-                            Minors in Women's Studies and English.
-                            Graduated December 2024 with a 3.83 GPA.
-                        </p>
-                    </div>
-                </div>
+            <div class="project-body">
+              <p class="project-type">DATA ANALYSIS · PYTHON</p>
+              <h3>Exploring the Big Mac Index</h3>
+              <p>Using Python, pandas and Matplotlib to explore international price differences and communicate purchasing-power comparisons through data visualisation.</p>
+              <div class="tag-row"><span>Python</span><span>pandas</span><span>Matplotlib</span></div>
+              <a class="card-link" href="https://github.com/pecallan?tab=repositories" target="_blank" rel="noreferrer">Explore repositories <span>↗</span></a>
             </div>
-        </section>
-
-        <section id="experience">
-            <div class="container">
-                <p class="section-label">03 / Experience</p>
-                <h2>Professional experience</h2>
-
-                <div class="card-grid">
-                    <div class="card">
-                        <h3>Academic Success Coach</h3>
-                        <p class="subtitle">
-                            Academic Success and Career Center · WSU
-                        </p>
-                        <p>
-                            Supported undergraduate students through
-                            individual coaching, workshops and academic
-                            skill development. Helped students navigate
-                            university resources, build effective
-                            strategies and work towards their goals.
-                        </p>
-                    </div>
-
-                    <div class="card">
-                        <h3>Undergraduate Research Assistant</h3>
-                        <p class="subtitle">Psychology · WSU</p>
-                        <p>
-                            Contributed to psychology research through
-                            participant guidance, laboratory data
-                            collection and behavioural research activities.
-                        </p>
-                    </div>
-
-                    <div class="card">
-                        <h3>Psychology Teaching Assistant</h3>
-                        <p class="subtitle">Psychology · WSU</p>
-                        <p>
-                            Supported undergraduate learning through
-                            assessment grading, research methods
-                            coursework and academic feedback.
-                        </p>
-                    </div>
-                </div>
+          </article>
+          <article class="project-card">
+            <div class="project-art art-people" aria-hidden="true">
+              <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="orbit-core">PEOPLE<br><small>+ DATA</small></div>
+              <span class="orbit-label label-a">Experience</span><span class="orbit-label label-b">Evidence</span><span class="orbit-label label-c">Insight</span>
             </div>
-        </section>
-
-        <section class="alternate" id="projects">
-            <div class="container">
-                <p class="section-label">04 / Projects</p>
-                <h2>Data visualisation & projects</h2>
-
-                <p class="section-intro">
-                    Exploring how data visualisation and analytical
-                    techniques can reveal patterns, relationships
-                    and insights.
-                </p>
-
-                <div class="project-card">
-                    <div class="project-top">
-                        <span>Python · Network Analysis · Data Visualisation</span>
-                        <h3>Game of Thrones Network Analysis</h3>
-                    </div>
-
-                    <div class="project-details">
-                        <p>
-                            An interactive network analysis exploring
-                            character connections through degree
-                            centrality, brokerage and eigenvector
-                            centrality. Built using Python and Plotly,
-                            with interactive measures and character
-                            comparisons.
-                        </p>
-
-                        <a class="project-link"
-                           href="charts/network.html"
-                           target="_blank"
-                           rel="noopener noreferrer">
-                            Explore interactive visualisation →
-                        </a>
-                    </div>
-                </div>
+            <div class="project-body">
+              <p class="project-type">IN DEVELOPMENT · PEOPLE ANALYTICS</p>
+              <h3>People analytics in practice</h3>
+              <p>An emerging project area: exploring how workforce data can help organisations understand employee experience, engagement and the conditions that support people at work.</p>
+              <div class="tag-row"><span>Research</span><span>People analytics</span><span>Storytelling</span></div>
+              <span class="coming-soon">Project concept · Developing</span>
             </div>
-        </section>
-
-        <section id="research">
-            <div class="container">
-                <p class="section-label">05 / Research interests</p>
-                <h2>Areas of interest</h2>
-
-                <p class="section-intro">
-                    Topics that inform my academic interests and
-                    ongoing exploration.
-                </p>
-
-                <div class="interest-list">
-                    <span>People Analytics</span>
-                    <span>Organisational Behaviour</span>
-                    <span>Human-Centred Management</span>
-                    <span>Psychology</span>
-                    <span>Gender & Representation</span>
-                    <span>Workplace Inclusion</span>
-                    <span>Data Visualisation</span>
-                    <span>Evidence-Based Decision-Making</span>
-                </div>
+          </article>
+          <article class="project-card">
+            <div class="project-art art-research" aria-hidden="true">
+              <div class="research-paper"><span>RESEARCH NOTE</span><b>Behaviour<br>& cognition</b><i></i><i></i><i></i><small>OBSERVE · ANALYSE · INTERPRET</small></div>
             </div>
-        </section>
+            <div class="project-body">
+              <p class="project-type">RESEARCH · PSYCHOLOGY</p>
+              <h3>From behavioural questions to evidence</h3>
+              <p>Drawing on undergraduate research experience involving participant-facing data collection, eye-movement tracking and studies of judgement and behaviour.</p>
+              <div class="tag-row"><span>Psychology</span><span>Research methods</span><span>Data collection</span></div>
+              <a class="card-link" href="#research">Explore research interests <span>↘</span></a>
+            </div>
+          </article>
+        </div>
+        <p class="section-footnote">Project descriptions are intentionally transparent: work in development is labelled as such. Add direct repository links as each project is published.</p>
+      </div>
+    </section>
 
-    </main>
+    <section class="section section-wrap" id="experience">
+      <div class="section-heading">
+        <p class="eyebrow">03 / Education & experience</p>
+        <h2>Learning through people,<br>research and practice.</h2>
+      </div>
+      <div class="timeline">
+        <article class="timeline-item">
+          <div class="timeline-date">POSTGRADUATE STUDY</div>
+          <div class="timeline-content"><h3>University College London (UCL)</h3><p class="timeline-subtitle">MSc People Analytics & Human-Centric Management</p><p>Exploring the relationship between people, organisations and evidence-informed decision-making.</p></div>
+        </article>
+        <article class="timeline-item">
+          <div class="timeline-date">2024</div>
+          <div class="timeline-content"><h3>Washington State University</h3><p class="timeline-subtitle">BS Psychology · Magna Cum Laude</p><p>Minors in Women’s Studies and English. Developed a foundation in psychological theory, research methods and written communication.</p></div>
+        </article>
+        <article class="timeline-item">
+          <div class="timeline-date">2024</div>
+          <div class="timeline-content"><h3>Academic Success & Career Center</h3><p class="timeline-subtitle">Academic Success Coach</p><p>Supported undergraduate students through one-to-one coaching, workshops and practical guidance on academic skills, wellbeing and university resources.</p></div>
+        </article>
+        <article class="timeline-item">
+          <div class="timeline-date">UNDERGRADUATE</div>
+          <div class="timeline-content"><h3>Psychology research & teaching</h3><p class="timeline-subtitle">Research Assistant · Teaching Assistant</p><p>Contributed to participant-facing research and psychology teaching, including data collection, grading and supporting students' understanding of research methods.</p></div>
+        </article>
+      </div>
+      <p class="section-footnote">Review role titles and dates before publishing so the timeline reflects your current CV.</p>
+    </section>
 
-    <footer>
-        <p>© 2026 Padget Callan · Academic & Professional Portfolio</p>
-    </footer>
+    <section class="section research-section" id="research">
+      <div class="section-wrap research-grid">
+        <div>
+          <p class="eyebrow">04 / Research interests</p>
+          <h2>Questions worth<br>looking closer at.</h2>
+          <p class="research-intro">I'm drawn to research that helps explain how people think, feel, learn and work — and how those insights can be applied thoughtfully.</p>
+        </div>
+        <div class="research-topics">
+          <div><span>01</span><h3>Motivation & behaviour</h3><p>What shapes the way people make decisions, persist and engage?</p></div>
+          <div><span>02</span><h3>Work & organisations</h3><p>How can organisations better understand and support the people within them?</p></div>
+          <div><span>03</span><h3>Human-centred analytics</h3><p>How can data inform decisions without losing sight of individual experience?</p></div>
+          <div><span>04</span><h3>Learning & development</h3><p>What helps people build confidence, capability and a sense of progress?</p></div>
+          <p class="publication-note">Publications and longer-form research writing will be added here as they become available.</p>
+        </div>
+      </div>
+    </section>
 
+    <section class="section section-wrap contact-section" id="contact">
+      <p class="eyebrow">05 / Connect</p>
+      <h2>Always happy to connect<br><em>over a good question.</em></h2>
+      <p>Interested in people analytics, psychology, research or the future of work? I'd love to hear from you.</p>
+      <div class="contact-links">
+        <a class="button button-dark" href="https://www.linkedin.com/in/padget-callan/" target="_blank" rel="noreferrer">Find me on LinkedIn <span>↗</span></a>
+        <a class="text-link" href="https://github.com/pecallan" target="_blank" rel="noreferrer">GitHub profile <span>↗</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer section-wrap">
+    <span>© <span id="year"></span> Padget Callan</span>
+    <span>Built with curiosity and a little bit of code.</span>
+    <a href="#top">Back to top ↑</a>
+  </footer>
+  <script src="script.js"></script>
 </body>
 </html>
-
