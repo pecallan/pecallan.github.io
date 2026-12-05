@@ -44,26 +44,76 @@
 
         body {
             font-family: "Segoe UI", Arial, Helvetica, sans-serif;
-            background: #f8f8f5;
-            color: #263447;
+            background: var(--page-bg);
+            color: var(--body-text);
             line-height: 1.7;
         }
 
         :root {
+            color-scheme: light;
             --navy: #172b46;
             --blue: #4f6984;
             --muted: #606d7b;
             --cream: #f8f8f5;
             --white: #ffffff;
             --border: #e3e6e9;
+            --page-bg: #f8f8f5;
+            --body-text: #263447;
+            --heading: #172b46;
+            --surface: #ffffff;
+            --nav-surface: rgba(255, 255, 255, 0.96);
+            --alternate-bg: #eef1f3;
+            --subtle-surface: #f0f3f5;
+            --focus-color: #172b46;
+            --button-hover: #4f6984;
+            --skill-bg: #f8f8f5;
+            --skill-text: #172b46;
+            --project-panel-start: #e8edf1;
+            --project-panel-end: #f1f3f4;
+            --project-preview: #fff0e4;
+            --badge-bg: #e8f0ea;
+            --badge-text: #42614b;
+            --card-shadow: 0 5px 18px rgba(23, 43, 70, 0.035);
+            --card-shadow-hover: 0 12px 26px rgba(23, 43, 70, 0.08);
+            --project-shadow: 0 8px 24px rgba(23, 43, 70, 0.05);
+            --project-shadow-hover: 0 14px 30px rgba(23, 43, 70, 0.1);
+        }
+
+        :root[data-theme="dark"] {
+            color-scheme: dark;
+            --blue: #a9c2dc;
+            --muted: #bac6d2;
+            --cream: #e8eef5;
+            --border: #3a4a5b;
+            --page-bg: #131d28;
+            --body-text: #e3ebf2;
+            --heading: #edf3f8;
+            --surface: #1d2a38;
+            --nav-surface: rgba(19, 29, 40, 0.96);
+            --alternate-bg: #192633;
+            --subtle-surface: #293949;
+            --focus-color: #b6d2ef;
+            --button-hover: #526b86;
+            --skill-bg: #263646;
+            --skill-text: #e3ebf2;
+            --project-panel-start: #263646;
+            --project-panel-end: #1e2c3a;
+            --project-preview: #283847;
+            --badge-bg: #294239;
+            --badge-text: #c1e0cc;
+            --card-shadow: 0 5px 18px rgba(0, 0, 0, 0.18);
+            --card-shadow-hover: 0 12px 26px rgba(0, 0, 0, 0.3);
+            --project-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+            --project-shadow-hover: 0 14px 30px rgba(0, 0, 0, 0.35);
         }
 
         a {
             color: inherit;
         }
 
-        a:focus-visible {
-            outline: 3px solid var(--navy);
+        a:focus-visible,
+        button:focus-visible {
+            outline: 3px solid var(--focus-color);
             outline-offset: 3px;
         }
 
@@ -77,10 +127,10 @@
             left: 15px;
             z-index: 20;
             padding: 8px 12px;
-            border: 2px solid var(--navy);
+            border: 2px solid var(--focus-color);
             border-radius: 5px;
-            background: var(--cream);
-            color: var(--navy);
+            background: var(--surface);
+            color: var(--heading);
             font-weight: bold;
             text-decoration: none;
         }
@@ -97,7 +147,7 @@
 
         /* Navigation */
         nav {
-            background: rgba(255, 255, 255, 0.96);
+            background: var(--nav-surface);
             border-bottom: 1px solid var(--border);
             position: sticky;
             top: 0;
@@ -114,7 +164,7 @@
         }
 
         .logo {
-            color: var(--navy);
+            color: var(--heading);
             font-size: 19px;
             font-weight: bold;
             letter-spacing: 0.5px;
@@ -139,7 +189,37 @@
         .nav-links a:hover,
         .nav-links a:focus-visible {
             color: var(--blue);
-            background: #f0f3f5;
+            background: var(--subtle-surface);
+        }
+
+        .theme-toggle {
+            width: 38px;
+            height: 38px;
+            display: grid;
+            place-items: center;
+            border: 1px solid var(--border);
+            border-radius: 5px;
+            background: var(--surface);
+            color: var(--heading);
+            cursor: pointer;
+            font: inherit;
+            font-size: 19px;
+            line-height: 1;
+            transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease, transform 180ms ease;
+        }
+
+        .theme-toggle:hover {
+            background: var(--subtle-surface);
+            transform: translateY(-1px);
+        }
+
+        .theme-icon-sun,
+        .theme-toggle.is-dark .theme-icon-moon {
+            display: none;
+        }
+
+        .theme-toggle.is-dark .theme-icon-sun {
+            display: inline;
         }
 
         /* Introduction */
@@ -187,7 +267,7 @@
             text-decoration: none;
             font-size: 13px;
             font-weight: bold;
-            transition: background-color 160ms ease, color 160ms ease;
+            transition: background-color 180ms ease, color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
         }
 
         .hero-download {
@@ -199,6 +279,7 @@
         .hero-link:focus-visible {
             background: transparent;
             color: white;
+            transform: translateY(-2px);
         }
 
         .hero-actions {
@@ -236,12 +317,68 @@
             font-size: clamp(42px, 6vw, 68px);
         }
 
+        .hero-typing {
+            min-height: 1.7em;
+            margin: -5px 0 20px;
+            color: #dce4ed;
+            font-size: 17px;
+            font-weight: 600;
+        }
+
+        .typing-prefix {
+            color: #b9c9d9;
+            font-weight: 400;
+        }
+
+        .typing-cursor {
+            display: inline-block;
+            width: 0.55em;
+            height: 1em;
+            margin-left: 3px;
+            border-right: 2px solid currentColor;
+            vertical-align: -0.15em;
+            animation: cursor-blink 900ms steps(2, start) infinite;
+        }
+
+        @keyframes cursor-blink {
+            to { visibility: hidden; }
+        }
+
+        .visually-hidden {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
         .hero-photo {
             justify-self: end;
             width: 360px;
             max-width: 100%;
             aspect-ratio: 4 / 5;
             margin: 0;
+            position: relative;
+        }
+
+        .profile-photo-button {
+            display: block;
+            width: 100%;
+            height: 100%;
+            padding: 0;
+            border: 0;
+            border-radius: 12px;
+            background: transparent;
+            cursor: pointer;
+        }
+
+        .profile-photo-button:focus-visible {
+            outline-color: #ffffff;
+            outline-offset: 5px;
         }
 
         .hero-photo img {
@@ -253,6 +390,44 @@
             border-radius: 12px;
             border: 1px solid rgba(255, 255, 255, 0.3);
             box-shadow: 16px 16px 0 rgba(185, 201, 217, 0.14);
+        }
+
+        .easter-egg-message {
+            position: absolute;
+            right: 12px;
+            bottom: 12px;
+            left: 12px;
+            margin: 0;
+            padding: 10px 12px;
+            border-radius: 6px;
+            background: rgba(23, 43, 70, 0.94);
+            color: #ffffff;
+            text-align: center;
+            font-size: 13px;
+        }
+
+        .easter-egg-message[hidden] {
+            display: none;
+        }
+
+        .confetti-piece {
+            position: fixed;
+            top: -12px;
+            left: var(--start-x);
+            z-index: 30;
+            width: 8px;
+            height: 12px;
+            border-radius: 2px;
+            background: var(--confetti-color);
+            pointer-events: none;
+            animation: confetti-fall 1.9s ease-out var(--delay) forwards;
+        }
+
+        @keyframes confetti-fall {
+            to {
+                opacity: 0;
+                transform: translate3d(var(--drift), 105vh, 0) rotate(var(--spin));
+            }
         }
 
         /* General sections */
@@ -271,7 +446,7 @@
         }
 
         h2 {
-            color: var(--navy);
+            color: var(--heading);
             font-family: Georgia, serif;
             font-size: clamp(30px, 3.5vw, 38px);
             font-weight: normal;
@@ -305,21 +480,21 @@
         }
 
         .card {
-            background: var(--white);
+            background: var(--surface);
             border: 1px solid var(--border);
             border-radius: 9px;
             padding: 28px;
-            box-shadow: 0 5px 18px rgba(23, 43, 70, 0.035);
+            box-shadow: var(--card-shadow);
             transition: transform 160ms ease, box-shadow 160ms ease;
         }
 
         .card:hover {
             transform: translateY(-3px);
-            box-shadow: 0 12px 26px rgba(23, 43, 70, 0.08);
+            box-shadow: var(--card-shadow-hover);
         }
 
         .card h3 {
-            color: var(--navy);
+            color: var(--heading);
             font-size: 18px;
             margin-bottom: 7px;
         }
@@ -336,9 +511,60 @@
             font-size: 14px;
         }
 
+        .certification-grid {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+
+        .certification-subheading {
+            margin: -15px 0 20px;
+            color: var(--blue);
+            font-size: 15px;
+            font-weight: bold;
+        }
+
+        .certification-card {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .certification-card-heading {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .certification-card .certification-provider {
+            margin: 0;
+        }
+
+        .certification-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 5px 9px;
+            border-radius: 999px;
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 11px;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        .certification-badge span {
+            font-size: 13px;
+        }
+
+        .certification-card .project-link {
+            margin-top: auto;
+        }
+
         /* Alternate section background */
         .alternate {
-            background: #eef1f3;
+            background: var(--alternate-bg);
         }
 
         /* Projects */
@@ -349,42 +575,39 @@
         }
 
         .project-card {
-            background: var(--white);
+            background: var(--surface);
             border: 1px solid var(--border);
             border-radius: 9px;
             overflow: hidden;
             max-width: 860px;
-            box-shadow: 0 8px 24px rgba(23, 43, 70, 0.05);
+            box-shadow: var(--project-shadow);
             transition: transform 160ms ease, box-shadow 160ms ease;
         }
 
         .project-card:hover {
             transform: translateY(-3px);
-            box-shadow: 0 14px 30px rgba(23, 43, 70, 0.1);
+            box-shadow: var(--project-shadow-hover);
         }
 
-        .has-scroll-reveal .scroll-reveal-section {
+        .has-scroll-reveal .scroll-reveal-section,
+        .has-scroll-reveal .scroll-reveal-card {
             opacity: 0;
-            transform: translateY(12px);
-            transition: opacity 420ms ease-out, transform 420ms ease-out;
+            transform: translateY(14px);
+            transition: opacity 500ms ease-out, transform 500ms ease-out;
         }
 
-        .has-scroll-reveal .scroll-reveal-section.is-visible {
+        .has-scroll-reveal .scroll-reveal-section.is-visible,
+        .has-scroll-reveal .scroll-reveal-card.is-visible {
             opacity: 1;
             transform: translateY(0);
         }
 
-        .has-scroll-reveal .project-card.scroll-reveal-card {
-            opacity: 0;
-            transition: opacity 420ms ease-out, transform 160ms ease, box-shadow 160ms ease;
-        }
-
-        .has-scroll-reveal .project-card.scroll-reveal-card.is-visible {
-            opacity: 1;
+        .has-scroll-reveal .scroll-reveal-card.is-visible:hover {
+            transform: translateY(-3px);
         }
 
         .project-preview {
-            background: #fff0e4;
+            background: var(--project-preview);
             border-bottom: 1px solid var(--border);
         }
 
@@ -396,9 +619,9 @@
         }
 
         .project-top {
-            background: linear-gradient(120deg, #e8edf1, #f1f3f4);
+            background: linear-gradient(120deg, var(--project-panel-start), var(--project-panel-end));
             padding: 27px 30px 17px;
-            color: var(--navy);
+            color: var(--heading);
         }
 
         .project-top span {
@@ -439,8 +662,8 @@
             padding: 6px 11px;
             border: 1px solid var(--border);
             border-radius: 999px;
-            background: #f8f8f5;
-            color: var(--navy);
+            background: var(--skill-bg);
+            color: var(--skill-text);
             font-size: 12px;
         }
 
@@ -454,12 +677,14 @@
             font-weight: bold;
             text-decoration: none;
             padding: 11px 15px;
-            transition: background-color 160ms ease;
+            transition: background-color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
         }
 
         .project-link:hover,
         .project-link:focus-visible {
-            background: var(--blue);
+            background: var(--button-hover);
+            transform: translateY(-1px);
+            box-shadow: 0 5px 12px rgba(23, 43, 70, 0.16);
         }
 
         .contact-actions {
@@ -473,7 +698,7 @@
         }
 
         .research-heading {
-            color: var(--navy);
+            color: var(--heading);
             font-family: Georgia, serif;
             font-size: 22px;
             font-weight: normal;
@@ -495,11 +720,11 @@
         }
 
         .interest-list span {
-            background: white;
+            background: var(--surface);
             border: 1px solid var(--border);
             border-radius: 999px;
             padding: 10px 17px;
-            color: var(--navy);
+            color: var(--heading);
             font-size: 13px;
         }
 
@@ -522,6 +747,10 @@
                 order: -1;
                 justify-self: start;
                 width: 300px;
+            }
+
+            .certification-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
             }
         }
 
@@ -560,6 +789,10 @@
                 grid-template-columns: 1fr;
             }
 
+            .certification-grid {
+                grid-template-columns: 1fr;
+            }
+
             section {
                 padding: 55px 0;
                 scroll-margin-top: 190px;
@@ -593,10 +826,23 @@
             }
 
             .has-scroll-reveal .scroll-reveal-section,
-            .has-scroll-reveal .project-card.scroll-reveal-card {
+            .has-scroll-reveal .scroll-reveal-card {
                 opacity: 1 !important;
                 transform: none !important;
                 transition: none !important;
+            }
+
+            .typing-cursor,
+            .confetti-piece {
+                animation: none !important;
+            }
+
+            .theme-toggle:hover,
+            .hero-link:hover,
+            .card:hover,
+            .project-card:hover,
+            .project-link:hover {
+                transform: none;
             }
 
             *,
@@ -621,8 +867,13 @@
                 <a href="#education">Education</a>
                 <a href="#experience">Experience</a>
                 <a href="#projects">Projects</a>
+                <a href="#certifications">Certifications</a>
                 <a href="#research">Research</a>
                 <a href="#contact">Contact</a>
+                <button class="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false">
+                    <span class="theme-icon-moon" aria-hidden="true">☾</span>
+                    <span class="theme-icon-sun" aria-hidden="true">☀</span>
+                </button>
             </div>
         </div>
     </nav>
@@ -635,6 +886,11 @@
                 </p>
 
                 <h1>Understanding people. Exploring data. Creating impact.</h1>
+
+                <p class="hero-typing">
+                    Explore <span id="typing-phrase" aria-hidden="true">People Analytics</span><span class="typing-cursor" aria-hidden="true"></span>
+                    <span class="visually-hidden">People Analytics, Psychology, Python and Data Science.</span>
+                </p>
 
                 <p>
                     Hello, I'm Padget Callan, a postgraduate student at
@@ -656,10 +912,13 @@
             </div>
 
             <figure class="hero-photo">
-                <img src="./images/headshot.jpg"
-                     alt="Portrait of Padget Callan smiling outdoors in front of a brick building"
-                     width="712" height="890"
-                     fetchpriority="high">
+                <button class="profile-photo-button" type="button" aria-label="Profile picture, activate three times for a surprise">
+                    <img src="./images/headshot.jpg"
+                         alt="Portrait of Padget Callan smiling outdoors in front of a brick building"
+                         width="712" height="890"
+                         fetchpriority="high">
+                </button>
+                <p class="easter-egg-message" role="status" aria-live="polite" hidden>You found the easter egg!</p>
             </figure>
         </div>
     </header>
@@ -905,9 +1164,50 @@
             </div>
         </section>
 
+        <section id="certifications">
+            <div class="container">
+                <p class="section-label">06 / Certifications</p>
+                <h2>Certifications</h2>
+                <p class="certification-subheading">DataCamp - Python &amp; Data Science</p>
+                <p class="section-intro">
+                    Completed coursework building my Python skills for data
+                    analysis and people analytics.
+                </p>
+
+                <div class="card-grid certification-grid">
+                    <article class="card certification-card">
+                        <div class="certification-card-heading">
+                            <p class="subtitle certification-provider">DataCamp · Course</p>
+                            <span class="certification-badge"><span aria-hidden="true">✓</span> Completed</span>
+                        </div>
+                        <h3>Introduction to Python</h3>
+                        <a class="project-link" href="CERTIFICATE_URL_1" target="_blank" rel="noopener noreferrer">View Certificate ↗</a>
+                    </article>
+
+                    <article class="card certification-card">
+                        <div class="certification-card-heading">
+                            <p class="subtitle certification-provider">DataCamp · Course</p>
+                            <span class="certification-badge"><span aria-hidden="true">✓</span> Completed</span>
+                        </div>
+                        <h3>Intermediate Python</h3>
+                        <a class="project-link" href="CERTIFICATE_URL_2" target="_blank" rel="noopener noreferrer">View Certificate ↗</a>
+                    </article>
+
+                    <article class="card certification-card">
+                        <div class="certification-card-heading">
+                            <p class="subtitle certification-provider">DataCamp · Course</p>
+                            <span class="certification-badge"><span aria-hidden="true">✓</span> Completed</span>
+                        </div>
+                        <h3>Introduction to Data Science in Python</h3>
+                        <a class="project-link" href="CERTIFICATE_URL_3" target="_blank" rel="noopener noreferrer">View Certificate ↗</a>
+                    </article>
+                </div>
+            </div>
+        </section>
+
         <section class="alternate" id="contact">
             <div class="container">
-                <p class="section-label">06 / Contact</p>
+                <p class="section-label">07 / Contact</p>
                 <h2>Let's connect</h2>
                 <p class="section-intro">
                     Recruiters, researchers and potential collaborators
@@ -935,47 +1235,7 @@
         <p>© 2026 Padget Callan · Academic & Professional Portfolio</p>
     </footer>
 
-    <script>
-        (function () {
-            const prefersReducedMotion = window.matchMedia &&
-                window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-            if (prefersReducedMotion || !('IntersectionObserver' in window)) {
-                return;
-            }
-
-            const sections = Array.from(document.querySelectorAll('main > section'));
-            const projectCards = Array.from(document.querySelectorAll('.project-card'));
-
-            if (sections.length === 0 && projectCards.length === 0) {
-                return;
-            }
-
-            const observer = new IntersectionObserver(function (entries, observer) {
-                entries.forEach(function (entry) {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('is-visible');
-                        observer.unobserve(entry.target);
-                    }
-                });
-            }, {
-                threshold: 0.1,
-                rootMargin: '0px 0px -24px 0px'
-            });
-
-            sections.forEach(function (section) {
-                section.classList.add('scroll-reveal-section');
-            });
-            projectCards.forEach(function (card) {
-                card.classList.add('scroll-reveal-card');
-            });
-            document.documentElement.classList.add('has-scroll-reveal');
-
-            sections.concat(projectCards).forEach(function (element) {
-                observer.observe(element);
-            });
-        })();
-    </script>
+    <script src="./assets/js/fun.js" defer></script>
 
 </body>
 </html>
