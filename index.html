@@ -226,6 +226,39 @@
             display: inline;
         }
 
+        .command-palette-trigger {
+            min-height: 38px;
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            padding: 5px 9px;
+            border: 1px solid var(--border);
+            border-radius: 5px;
+            background: var(--surface);
+            color: var(--muted);
+            cursor: pointer;
+            font: inherit;
+            font-size: 11px;
+        }
+
+        .command-palette-trigger:hover {
+            border-color: var(--blue);
+            background: var(--subtle-surface);
+            color: var(--heading);
+        }
+
+        .command-palette-trigger kbd,
+        .command-palette-hints kbd {
+            padding: 2px 5px;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            background: var(--subtle-surface);
+            color: var(--heading);
+            font: inherit;
+            font-size: 10px;
+            font-weight: bold;
+        }
+
         /* Introduction */
         .hero {
             padding: clamp(76px, 10vw, 122px) 0;
@@ -825,6 +858,1312 @@
             margin-top: 34px;
         }
 
+        /* Network scrollytelling */
+        .network-story-heading {
+            margin: 54px 0 28px;
+            max-width: 760px;
+        }
+
+        .network-story-heading h3 {
+            margin: 0 0 12px;
+            color: var(--heading);
+            font-family: Georgia, serif;
+            font-size: clamp(26px, 3vw, 36px);
+            font-weight: normal;
+        }
+
+        .network-story-heading p:last-child {
+            color: var(--muted);
+            font-size: 15px;
+        }
+
+        .network-scrolly {
+            display: grid;
+            grid-template-columns: minmax(0, 1.15fr) minmax(280px, 0.85fr);
+            align-items: start;
+            gap: clamp(22px, 4vw, 44px);
+        }
+
+        .network-chart-panel {
+            position: sticky;
+            top: 88px;
+            z-index: 2;
+            min-width: 0;
+            padding: 21px;
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            background: var(--surface);
+            box-shadow: var(--project-shadow);
+        }
+
+        .network-chart-heading {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .network-chart-heading .section-label {
+            margin-bottom: 5px;
+        }
+
+        .network-chart-heading h3 {
+            color: var(--heading);
+            font-family: Georgia, serif;
+            font-size: 22px;
+            font-weight: normal;
+        }
+
+        .network-step-count {
+            flex: 0 0 auto;
+            color: var(--blue);
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .network-chart-caption {
+            min-height: 1.5em;
+            margin: 0;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .network-chart {
+            display: block;
+            width: 100%;
+            height: auto;
+            overflow: visible;
+        }
+
+        .network-chart-status {
+            min-height: 1.5em;
+            margin: 0;
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .network-node-label {
+            fill: var(--heading);
+            font: 10px "Segoe UI", Arial, sans-serif;
+            paint-order: stroke;
+            stroke: var(--surface);
+            stroke-linejoin: round;
+            stroke-width: 3px;
+        }
+
+        .network-node:focus circle {
+            stroke: var(--focus-color);
+            stroke-width: 3px;
+        }
+
+        .network-legend {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px 14px;
+            padding-top: 10px;
+            border-top: 1px solid var(--border);
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        .legend-line {
+            display: inline-block;
+            width: 22px;
+            height: 0;
+            margin: 0 5px 3px 0;
+            border-top: 2px solid #8795a4;
+        }
+
+        .network-steps {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .network-step {
+            min-height: 68vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: clamp(22px, 3vw, 32px);
+            border: 1px solid var(--border);
+            border-left: 4px solid transparent;
+            border-radius: 9px;
+            background: var(--surface);
+            box-shadow: var(--card-shadow);
+            scroll-margin-top: 90px;
+            transition: border-color 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
+        }
+
+        .network-step.is-active {
+            border-left-color: #b66f5c;
+            box-shadow: var(--card-shadow-hover);
+        }
+
+        .network-step-number {
+            margin-bottom: 13px;
+            color: var(--blue);
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+        }
+
+        .network-step-number span {
+            color: var(--muted);
+            font-weight: normal;
+            letter-spacing: 0;
+            text-transform: none;
+        }
+
+        .network-step h4 {
+            margin-bottom: 14px;
+            color: var(--heading);
+            font-family: Georgia, serif;
+            font-size: clamp(24px, 3vw, 32px);
+            font-weight: normal;
+            line-height: 1.2;
+        }
+
+        .network-step > p:not(.network-step-number):not(.network-result) {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .network-result {
+            margin: 0 0 17px;
+            color: var(--heading);
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .network-result ol {
+            margin: 8px 0 0;
+            padding-left: 22px;
+            color: var(--blue);
+            font-weight: normal;
+        }
+
+        .network-result li {
+            padding: 2px 0;
+        }
+
+        .workplace-note {
+            margin-top: 12px;
+            padding: 14px 16px;
+            border-radius: 6px;
+            background: var(--subtle-surface);
+        }
+
+        .workplace-note .note-label {
+            display: block;
+            margin-bottom: 5px;
+            color: var(--blue);
+            font-size: 10px;
+            font-weight: bold;
+            letter-spacing: 1.4px;
+            text-transform: uppercase;
+        }
+
+        .workplace-note p {
+            margin: 0;
+            color: var(--body-text);
+            font-size: 13px;
+        }
+
+        .network-method-note {
+            max-width: 860px;
+            margin: 25px 0 0;
+            padding: 18px 20px;
+            border-left: 3px solid #b66f5c;
+            background: var(--surface);
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .network-method-note a {
+            color: var(--heading);
+            text-decoration-thickness: 1px;
+            text-underline-offset: 3px;
+        }
+
+        .network-project-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        /* Work style quiz */
+        .work-style-intro {
+            max-width: 760px;
+        }
+
+        .work-style-intro .section-intro {
+            margin-bottom: 12px;
+        }
+
+        .quiz-disclaimer,
+        .quiz-privacy {
+            color: var(--muted);
+            font-size: 13px;
+            margin-bottom: 8px;
+        }
+
+        .quiz-disclaimer {
+            color: var(--heading);
+            font-weight: bold;
+        }
+
+        .work-style-form {
+            margin-top: 26px;
+        }
+
+        .quiz-question-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
+        }
+
+        .work-style-question {
+            min-width: 0;
+            padding: 18px 20px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: var(--surface);
+            box-shadow: var(--card-shadow);
+        }
+
+        .work-style-question legend {
+            width: 100%;
+            margin-bottom: 12px;
+            color: var(--heading);
+            font-size: 14px;
+            font-weight: bold;
+            line-height: 1.5;
+        }
+
+        .work-style-question input[type="range"] {
+            width: 100%;
+            accent-color: #b66f5c;
+        }
+
+        .work-style-question input[type="range"]:focus-visible {
+            outline: 3px solid var(--focus-color);
+            outline-offset: 3px;
+        }
+
+        .quiz-range-ends {
+            display: flex;
+            justify-content: space-between;
+            gap: 8px;
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        .quiz-range-ends output {
+            min-width: 25px;
+            color: var(--heading);
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .quiz-submit {
+            margin-top: 20px;
+            border: 0;
+            cursor: pointer;
+            font: inherit;
+        }
+
+        .quiz-results {
+            margin-top: 32px;
+            padding: clamp(20px, 4vw, 32px);
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            background: var(--surface);
+            box-shadow: var(--project-shadow);
+        }
+
+        .quiz-results[hidden] {
+            display: none;
+        }
+
+        .quiz-result-heading {
+            margin-bottom: 22px;
+        }
+
+        .quiz-result-heading h3 {
+            margin-bottom: 8px;
+            color: var(--heading);
+            font-family: Georgia, serif;
+            font-size: clamp(25px, 3vw, 34px);
+            font-weight: normal;
+        }
+
+        .quiz-result-heading p {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .quiz-result-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(240px, 0.9fr);
+            align-items: center;
+            gap: 28px;
+        }
+
+        .quiz-chart-wrap {
+            min-width: 0;
+            max-width: 440px;
+            margin-inline: auto;
+        }
+
+        .quiz-score-list {
+            display: grid;
+            gap: 9px;
+        }
+
+        .quiz-score-row {
+            display: grid;
+            grid-template-columns: minmax(100px, 1fr) 1fr 38px;
+            align-items: center;
+            gap: 10px;
+            color: var(--body-text);
+            font-size: 12px;
+        }
+
+        .quiz-score-track {
+            height: 8px;
+            overflow: hidden;
+            border-radius: 999px;
+            background: var(--subtle-surface);
+        }
+
+        .quiz-score-fill {
+            height: 100%;
+            border-radius: inherit;
+            background: #b66f5c;
+        }
+
+        .quiz-score-value {
+            color: var(--heading);
+            font-variant-numeric: tabular-nums;
+            font-weight: bold;
+            text-align: right;
+        }
+
+        .quiz-analyst-note {
+            margin: 24px 0 0;
+            padding: 16px 18px;
+            border-left: 3px solid var(--blue);
+            background: var(--subtle-surface);
+            color: var(--body-text);
+            font-size: 13px;
+        }
+
+        .quiz-analyst-note strong {
+            display: block;
+            margin-bottom: 5px;
+            color: var(--heading);
+        }
+
+        .quiz-chart-status {
+            margin: 8px 0 0;
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        /* Synthetic attrition model explorer */
+        .attrition-intro {
+            max-width: 800px;
+        }
+
+        .attrition-synthetic-note {
+            display: inline-block;
+            margin: 0 0 22px;
+            padding: 8px 12px;
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            background: var(--surface);
+            color: var(--heading);
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .attrition-explorer-grid {
+            display: grid;
+            grid-template-columns: minmax(270px, 0.85fr) minmax(0, 1.15fr);
+            align-items: start;
+            gap: 20px;
+        }
+
+        .attrition-controls,
+        .attrition-results-panel {
+            min-width: 0;
+            padding: clamp(18px, 3vw, 26px);
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            background: var(--surface);
+            box-shadow: var(--card-shadow);
+        }
+
+        .attrition-panel-heading {
+            margin-bottom: 19px;
+        }
+
+        .attrition-panel-heading h3 {
+            margin: 0 0 6px;
+            color: var(--heading);
+            font-family: Georgia, serif;
+            font-size: 22px;
+            font-weight: normal;
+        }
+
+        .attrition-panel-heading p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .attrition-control {
+            display: block;
+            margin: 0 0 20px;
+        }
+
+        .attrition-control:last-child {
+            margin-bottom: 0;
+        }
+
+        .attrition-control-heading {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 4px;
+            color: var(--heading);
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .attrition-control output {
+            color: var(--blue);
+            font-variant-numeric: tabular-nums;
+            white-space: nowrap;
+        }
+
+        .attrition-control input[type="range"] {
+            width: 100%;
+            accent-color: #b66f5c;
+        }
+
+        .attrition-control input[type="range"]:focus-visible {
+            outline: 3px solid var(--focus-color);
+            outline-offset: 3px;
+        }
+
+        .attrition-control-hint {
+            display: flex;
+            justify-content: space-between;
+            gap: 8px;
+            color: var(--muted);
+            font-size: 10px;
+        }
+
+        .attrition-gauge {
+            position: relative;
+            width: min(100%, 300px);
+            margin: 0 auto 4px;
+            text-align: center;
+        }
+
+        .attrition-gauge svg {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+
+        .attrition-gauge-track,
+        .attrition-gauge-value {
+            fill: none;
+            stroke-width: 14;
+            stroke-linecap: round;
+        }
+
+        .attrition-gauge-track {
+            stroke: var(--subtle-surface);
+        }
+
+        .attrition-gauge-value {
+            stroke: #b66f5c;
+            stroke-dasharray: 251.33;
+            stroke-dashoffset: 251.33;
+            transition: stroke-dashoffset 220ms ease;
+        }
+
+        .attrition-gauge-reading {
+            margin-top: -19px;
+        }
+
+        .attrition-gauge-reading strong {
+            display: block;
+            color: var(--heading);
+            font-family: Georgia, serif;
+            font-size: 38px;
+            font-weight: normal;
+            line-height: 1.1;
+        }
+
+        .attrition-gauge-reading span {
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        .attrition-live-status {
+            min-height: 1.5em;
+            margin: 8px 0 20px;
+            color: var(--muted);
+            font-size: 12px;
+            text-align: center;
+        }
+
+        .attrition-chart-heading {
+            margin: 13px 0 10px;
+            color: var(--heading);
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .attrition-chart-note {
+            margin: 0 0 12px;
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        .attrition-bar-chart {
+            position: relative;
+            height: 245px;
+        }
+
+        .attrition-factor-list {
+            display: grid;
+            gap: 5px;
+            margin: 12px 0 0;
+            padding: 0;
+            list-style: none;
+            color: var(--body-text);
+            font-size: 11px;
+        }
+
+        .attrition-factor-list li {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            padding-bottom: 4px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .attrition-factor-list output {
+            font-variant-numeric: tabular-nums;
+            font-weight: bold;
+        }
+
+        .attrition-how {
+            margin-top: 20px;
+            padding: 19px 22px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: var(--surface);
+        }
+
+        .attrition-how summary {
+            color: var(--heading);
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: bold;
+        }
+
+        .attrition-how summary:focus-visible {
+            outline: 3px solid var(--focus-color);
+            outline-offset: 4px;
+        }
+
+        .attrition-how p,
+        .attrition-how li {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .attrition-how p:first-of-type {
+            margin-top: 15px;
+        }
+
+        .attrition-ethics-note {
+            margin: 18px 0 0;
+            padding: 16px 18px;
+            border-left: 3px solid #b66f5c;
+            background: var(--surface);
+            color: var(--body-text);
+            font-size: 13px;
+        }
+
+        /* Dashboard navigation and section panels */
+        .dashboard-overview {
+            padding: 36px 0 70px;
+        }
+
+        .dashboard-overview-heading {
+            margin-bottom: 22px;
+        }
+
+        .dashboard-overview-heading h2 {
+            margin-bottom: 8px;
+        }
+
+        .dashboard-overview-heading > p:not(.section-label) {
+            max-width: 640px;
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .dashboard-tour-trigger {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            min-height: 34px;
+            margin-top: 12px;
+            padding: 6px 11px;
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            background: var(--surface);
+            color: var(--heading);
+            cursor: pointer;
+            font: inherit;
+            font-size: 11px;
+            font-weight: 600;
+            transition: background-color 160ms ease, border-color 160ms ease, transform 160ms ease;
+        }
+
+        .dashboard-tour-trigger:hover {
+            transform: translateY(-1px);
+            border-color: var(--blue);
+            background: var(--subtle-surface);
+        }
+
+        .dashboard-tile-grid {
+            position: relative;
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            grid-auto-rows: minmax(145px, auto);
+            gap: 16px;
+            isolation: isolate;
+        }
+
+        .dashboard-tile-grid::before {
+            position: absolute;
+            z-index: 3;
+            inset: 0;
+            border-radius: 12px;
+            background: radial-gradient(circle 190px at var(--spotlight-x, 50%) var(--spotlight-y, 50%), rgba(109, 160, 219, 0.2), transparent 82%);
+            content: "";
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 180ms ease;
+        }
+
+        .dashboard-tile-grid.has-spotlight::before {
+            opacity: 1;
+        }
+
+        .dashboard-tile {
+            position: relative;
+            z-index: 0;
+            display: flex;
+            min-width: 0;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 22px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            background: var(--surface);
+            box-shadow: var(--card-shadow);
+            color: var(--body-text);
+            text-decoration: none;
+            --tile-rotate-x: 0deg;
+            --tile-rotate-y: 0deg;
+            transform: perspective(900px) rotateX(var(--tile-rotate-x)) rotateY(var(--tile-rotate-y));
+            transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+        }
+
+        .dashboard-tile:hover,
+        .dashboard-tile:focus-visible {
+            transform: perspective(900px) rotateX(var(--tile-rotate-x)) rotateY(var(--tile-rotate-y)) translateY(-4px);
+            border-color: var(--blue);
+            box-shadow: var(--card-shadow-hover);
+        }
+
+        .dashboard-tile-number {
+            color: var(--blue);
+            font-size: 11px;
+            font-weight: bold;
+            letter-spacing: 1.5px;
+        }
+
+        .dashboard-tile h3 {
+            margin: 10px 0 5px;
+            color: var(--heading);
+            font-family: Georgia, serif;
+            font-size: 22px;
+            font-weight: normal;
+        }
+
+        .dashboard-tile-preview {
+            margin: 0;
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.55;
+        }
+
+        .dashboard-previews-ready .dashboard-tile-preview {
+            opacity: 0;
+            transform: translateY(8px);
+            transition: opacity 420ms ease, transform 420ms ease;
+        }
+
+        .dashboard-previews-ready .dashboard-tile-preview.is-preview-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .dashboard-tile-preview [data-count-up] {
+            font-variant-numeric: tabular-nums;
+        }
+
+        .dashboard-tile-arrow {
+            position: absolute;
+            right: 20px;
+            bottom: 17px;
+            color: #b66f5c;
+            font-size: 18px;
+        }
+
+        .dashboard-tile-experience,
+        .dashboard-tile-projects {
+            grid-column: span 2;
+            grid-row: span 2;
+            min-height: 300px;
+        }
+
+        .dashboard-tile-experience {
+            background: linear-gradient(145deg, var(--surface), var(--project-panel-start));
+        }
+
+        .dashboard-tile-projects {
+            background: linear-gradient(145deg, var(--surface), var(--project-preview));
+        }
+
+        .dashboard-live-tile {
+            grid-column: span 2;
+            grid-row: span 2;
+            min-height: 300px;
+            gap: 16px;
+            background: linear-gradient(145deg, var(--surface), var(--project-panel-start));
+        }
+
+        .live-stats-heading {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 14px;
+        }
+
+        .live-stats-heading h3 {
+            margin-bottom: 0;
+        }
+
+        .live-repo-count,
+        .live-stat-label {
+            color: var(--muted);
+            font-size: 11px;
+            font-weight: bold;
+        }
+
+        .live-repo-count {
+            padding-top: 5px;
+            white-space: nowrap;
+        }
+
+        .live-stats-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr);
+            gap: 18px;
+        }
+
+        .live-stat-label {
+            margin: 0 0 8px;
+        }
+
+        .language-breakdown {
+            display: flex;
+            height: 12px;
+            overflow: hidden;
+            border-radius: 999px;
+            background: var(--border);
+        }
+
+        .language-breakdown span:not(.live-stat-empty) {
+            min-width: 2px;
+            height: 100%;
+        }
+
+        .language-breakdown .live-stat-empty {
+            padding-top: 0;
+            color: var(--muted);
+            font-size: 10px;
+        }
+
+        .language-legend {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px 12px;
+            margin: 8px 0 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .language-legend li {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            color: var(--muted);
+            font-size: 10px;
+        }
+
+        .language-legend li::before {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--language-color, var(--blue));
+            content: "";
+        }
+
+        .commit-total {
+            margin: 0;
+            color: var(--heading);
+            font-family: Georgia, serif;
+            font-size: 27px;
+        }
+
+        .commit-sparkline {
+            display: block;
+            width: 100%;
+            height: 38px;
+            overflow: visible;
+        }
+
+        .commit-sparkline polyline {
+            fill: none;
+            stroke: var(--blue);
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            stroke-width: 3;
+        }
+
+        .latest-project {
+            margin: 0;
+            color: var(--body-text);
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        .latest-project a {
+            color: var(--blue);
+            font-weight: bold;
+        }
+
+        .live-script-link {
+            align-self: flex-start;
+            margin-top: auto;
+            color: var(--muted);
+            font-size: 10px;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        .live-script-link:hover,
+        .live-script-link:focus-visible {
+            color: var(--blue);
+        }
+
+        .panel-topbar {
+            width: 88%;
+            max-width: 1160px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            margin: 22px auto 0;
+        }
+
+        .panel-back-button,
+        .panel-navigation button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 42px;
+            padding: 9px 14px;
+            border: 1px solid var(--border);
+            border-radius: 5px;
+            background: var(--surface);
+            color: var(--heading);
+            cursor: pointer;
+            font: inherit;
+            font-size: 13px;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .panel-back-button:hover,
+        .panel-navigation button:hover:not(:disabled) {
+            border-color: var(--blue);
+            background: var(--subtle-surface);
+        }
+
+        .panel-navigation {
+            width: 88%;
+            max-width: 1160px;
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            margin: 0 auto 44px;
+        }
+
+        .panel-navigation button:disabled {
+            cursor: not-allowed;
+            opacity: 0.48;
+        }
+
+        .dashboard-mode #home,
+        .dashboard-mode #dashboard-overview {
+            transition: opacity 180ms ease;
+        }
+
+        .dashboard-mode:not(.dashboard-home) #home,
+        .dashboard-mode:not(.dashboard-home) #dashboard-overview {
+            display: none;
+        }
+
+        .dashboard-mode.dashboard-home #main-content > section,
+        .dashboard-mode:not(.dashboard-home) #main-content > section:not(.panel-visible) {
+            display: none;
+        }
+
+        .dashboard-mode #main-content > section.panel-visible {
+            display: block;
+            min-height: calc(100vh - 74px);
+            scroll-margin-top: 84px;
+        }
+
+        .dashboard-mode.dashboard-home .panel-topbar,
+        .dashboard-mode.dashboard-home .panel-navigation,
+        .dashboard-mode.dashboard-home footer {
+            display: none;
+        }
+
+        .dashboard-mode:not(.dashboard-home) .panel-topbar:not([hidden]),
+        .dashboard-mode:not(.dashboard-home) .panel-navigation:not([hidden]) {
+            display: flex;
+        }
+
+        .dashboard-mode main > section.panel-visible {
+            animation: dashboard-panel-enter 260ms ease-out both;
+        }
+
+        .dashboard-mode .nav-links a[aria-current="page"] {
+            background: var(--subtle-surface);
+            color: var(--heading);
+            font-weight: bold;
+        }
+
+        body.command-palette-open {
+            overflow: hidden;
+        }
+
+        .command-palette-backdrop {
+            position: fixed;
+            z-index: 1000;
+            inset: 0;
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+            padding: min(16vh, 132px) 18px 24px;
+            background: rgba(12, 21, 32, 0.62);
+            backdrop-filter: blur(7px);
+        }
+
+        .command-palette-backdrop[hidden] {
+            display: none;
+        }
+
+        .command-palette {
+            display: flex;
+            width: min(620px, 100%);
+            max-height: min(70vh, 640px);
+            flex-direction: column;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            background: var(--surface);
+            box-shadow: 0 24px 70px rgba(0, 0, 0, 0.28);
+            color: var(--body-text);
+        }
+
+        .command-palette-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 20px 22px 12px;
+        }
+
+        .command-palette-eyebrow {
+            margin-bottom: 3px;
+            color: var(--muted);
+            font-size: 11px;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        .command-palette-header h2 {
+            color: var(--heading);
+            font-family: Georgia, serif;
+            font-size: 23px;
+            font-weight: normal;
+        }
+
+        .command-palette-close {
+            width: 34px;
+            height: 34px;
+            flex: 0 0 auto;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            background: var(--surface);
+            color: var(--muted);
+            cursor: pointer;
+            font: inherit;
+            font-size: 20px;
+            line-height: 1;
+        }
+
+        .command-palette-close:hover {
+            background: var(--subtle-surface);
+            color: var(--heading);
+        }
+
+        .command-palette-input {
+            width: calc(100% - 44px);
+            min-height: 48px;
+            margin: 0 22px 12px;
+            padding: 10px 13px;
+            border: 1px solid var(--border);
+            border-radius: 7px;
+            background: var(--page-bg);
+            color: var(--body-text);
+            font: inherit;
+            font-size: 16px;
+        }
+
+        .command-palette-input:focus-visible {
+            outline: 3px solid var(--focus-color);
+            outline-offset: 2px;
+        }
+
+        .command-palette-results {
+            display: grid;
+            gap: 3px;
+            min-height: 0;
+            margin: 0;
+            padding: 4px 12px;
+            overflow-y: auto;
+            list-style: none;
+        }
+
+        .command-palette-results li {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            min-height: 44px;
+            padding: 8px 11px;
+            border-radius: 6px;
+            color: var(--body-text);
+            cursor: pointer;
+        }
+
+        .command-palette-results li[aria-selected="true"],
+        .command-palette-results li:hover {
+            background: var(--subtle-surface);
+        }
+
+        .command-result-title {
+            min-width: 0;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .command-result-category {
+            flex: 0 0 auto;
+            color: var(--muted);
+            font-size: 10px;
+        }
+
+        .command-palette-status {
+            min-height: 20px;
+            margin: 4px 22px 8px;
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        .command-palette-hints {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 11px 22px;
+            border-top: 1px solid var(--border);
+            color: var(--muted);
+            font-size: 10px;
+        }
+
+        body.dashboard-tour-open {
+            overflow: hidden;
+        }
+
+        .dashboard-tour-overlay {
+            position: fixed;
+            z-index: 2000;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.001);
+        }
+
+        .dashboard-tour-overlay[hidden] {
+            display: none;
+        }
+
+        .dashboard-tour-spotlight {
+            position: fixed;
+            z-index: 0;
+            top: 0;
+            left: 0;
+            width: 1px;
+            height: 1px;
+            border: 2px solid rgba(255, 255, 255, 0.96);
+            border-radius: 12px;
+            box-shadow: 0 0 0 9999px rgba(8, 15, 24, 0.74);
+            pointer-events: none;
+            transition: top 220ms ease, left 220ms ease, width 220ms ease, height 220ms ease;
+        }
+
+        .dashboard-tour-dialog {
+            position: fixed;
+            z-index: 1;
+            bottom: max(18px, env(safe-area-inset-bottom));
+            left: 50%;
+            width: min(440px, calc(100vw - 32px));
+            padding: 19px 20px 16px;
+            transform: translateX(-50%);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            background: var(--surface);
+            box-shadow: 0 18px 55px rgba(0, 0, 0, 0.28);
+            color: var(--body-text);
+        }
+
+        .dashboard-tour-dialog.is-above {
+            top: max(18px, env(safe-area-inset-top));
+            bottom: auto;
+        }
+
+        .dashboard-tour-step-count {
+            margin: 0 0 4px;
+            color: var(--muted);
+            font-size: 10px;
+            font-weight: bold;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        .dashboard-tour-dialog h2 {
+            margin: 0 0 5px;
+            color: var(--heading);
+            font-family: Georgia, serif;
+            font-size: 22px;
+            font-weight: normal;
+            line-height: 1.25;
+        }
+
+        .dashboard-tour-description {
+            margin: 0;
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.55;
+        }
+
+        .dashboard-tour-controls {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-top: 16px;
+        }
+
+        .dashboard-tour-controls button {
+            min-height: 36px;
+            padding: 7px 11px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            background: var(--surface);
+            color: var(--heading);
+            cursor: pointer;
+            font: inherit;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .dashboard-tour-controls button:hover:not(:disabled) {
+            border-color: var(--blue);
+            background: var(--subtle-surface);
+        }
+
+        .dashboard-tour-controls button:disabled {
+            cursor: not-allowed;
+            opacity: 0.45;
+        }
+
+        .dashboard-tour-controls .dashboard-tour-next {
+            border-color: var(--navy);
+            background: var(--navy);
+            color: #ffffff;
+        }
+
+        .dashboard-tour-controls .dashboard-tour-next:hover {
+            background: #294361;
+        }
+
+        @keyframes dashboard-panel-enter {
+            from { opacity: 0; transform: translateY(10px) scale(0.99); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        ::view-transition-group(dashboard-panel) {
+            animation-duration: 420ms;
+        }
+
         .research-heading {
             color: var(--heading);
             font-family: Georgia, serif;
@@ -884,6 +2223,24 @@
             .currently-building-grid {
                 grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
             }
+
+            .dashboard-tile-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                grid-auto-rows: minmax(145px, auto);
+            }
+
+            .dashboard-tile-experience,
+            .dashboard-tile-projects {
+                grid-column: span 2;
+                grid-row: span 1;
+                min-height: 220px;
+            }
+
+            .dashboard-live-tile {
+                grid-column: span 2;
+                grid-row: span 1;
+                min-height: 250px;
+            }
         }
 
         @media (max-width: 650px) {
@@ -895,6 +2252,31 @@
 
             .nav-links {
                 gap: 14px;
+            }
+
+            .command-palette-backdrop {
+                padding: max(7vh, 54px) 12px 12px;
+            }
+
+            .command-palette {
+                max-height: 82vh;
+            }
+
+            .command-palette-header {
+                padding: 16px 16px 10px;
+            }
+
+            .command-palette-input {
+                width: calc(100% - 32px);
+                margin: 0 16px 10px;
+            }
+
+            .command-palette-status {
+                margin-inline: 16px;
+            }
+
+            .command-palette-hints {
+                padding-inline: 16px;
             }
 
             .hero {
@@ -958,11 +2340,129 @@
             .project-details {
                 padding: 24px 28px;
             }
+
+            .network-scrolly {
+                grid-template-columns: minmax(0, 1fr);
+            }
+
+            .network-chart-panel {
+                position: static;
+            }
+
+            .network-step {
+                min-height: auto;
+                padding: 25px;
+            }
+
+            .quiz-question-grid,
+            .quiz-result-grid {
+                grid-template-columns: minmax(0, 1fr);
+            }
+
+            .quiz-chart-wrap {
+                width: min(100%, 380px);
+            }
+
+            .attrition-explorer-grid {
+                grid-template-columns: minmax(0, 1fr);
+            }
+
+            .dashboard-tile-grid {
+                grid-template-columns: minmax(0, 1fr);
+                grid-auto-rows: minmax(135px, auto);
+            }
+
+            .dashboard-tile-experience,
+            .dashboard-tile-projects {
+                grid-column: auto;
+                grid-row: auto;
+                min-height: 180px;
+            }
+
+            .dashboard-live-tile {
+                grid-column: auto;
+                grid-row: auto;
+                min-height: 280px;
+            }
+
+            .panel-topbar,
+            .panel-navigation {
+                width: calc(100% - 38px);
+            }
+
+            .dashboard-mode #main-content > section.panel-visible {
+                min-height: calc(100vh - 74px);
+            }
+
+        }
+
+        @media (max-width: 480px) {
+            .dashboard-tile-grid {
+                grid-template-columns: minmax(0, 1fr);
+                grid-auto-rows: auto;
+            }
+
+            .dashboard-tile,
+            .dashboard-tile-experience,
+            .dashboard-tile-projects {
+                grid-column: auto;
+                grid-row: auto;
+                min-height: 145px;
+            }
+
+            .dashboard-tile-experience,
+            .dashboard-tile-projects {
+                min-height: 180px;
+            }
+
+            .dashboard-live-tile {
+                min-height: 285px;
+            }
+
+            .live-stats-grid {
+                grid-template-columns: minmax(0, 1fr);
+                gap: 12px;
+            }
+
+            .dashboard-mode main > section.panel-visible {
+                width: 100%;
+                min-height: calc(100svh - 74px);
+            }
+
+            .panel-navigation button {
+                flex: 1;
+                padding-inline: 8px;
+                font-size: 12px;
+            }
+
         }
 
         @media (prefers-reduced-motion: reduce) {
             html {
                 scroll-behavior: auto;
+            }
+
+            .dashboard-tile-grid::before {
+                display: none;
+            }
+
+            .command-palette-backdrop {
+                backdrop-filter: none;
+            }
+
+            .dashboard-tour-spotlight {
+                transition: none;
+            }
+
+            .dashboard-tile {
+                --tile-rotate-x: 0deg !important;
+                --tile-rotate-y: 0deg !important;
+            }
+
+            .dashboard-previews-ready .dashboard-tile-preview {
+                opacity: 1;
+                transform: none;
+                transition: none;
             }
 
             .has-scroll-reveal .scroll-reveal-section,
@@ -974,6 +2474,10 @@
 
             .typing-cursor,
             .confetti-piece {
+                animation: none !important;
+            }
+
+            .dashboard-mode main > section.panel-visible {
                 animation: none !important;
             }
 
@@ -1007,16 +2511,43 @@
                 <a href="#education">Education</a>
                 <a href="#experience">Experience</a>
                 <a href="#projects">Projects</a>
+                <a href="#work-style-quiz">Work style quiz</a>
+                <a href="#attrition-explorer">Attrition explorer</a>
                 <a href="#certifications">Certifications</a>
                 <a href="#research">Research</a>
                 <a href="#contact">Contact</a>
-                <button class="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false">
+                <button class="command-palette-trigger" id="command-palette-trigger" type="button" aria-label="Open command palette" aria-haspopup="dialog" aria-controls="command-palette-dialog" aria-expanded="false" aria-keyshortcuts="Control+K Meta+K">
+                    <span aria-hidden="true">Search</span>
+                    <kbd aria-hidden="true">⌘K</kbd>
+                </button>
+                <button class="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false" data-palette-action="theme" data-palette-label="Toggle theme" data-palette-keywords="light dark appearance mode">
                     <span class="theme-icon-moon" aria-hidden="true">☾</span>
                     <span class="theme-icon-sun" aria-hidden="true">☀</span>
                 </button>
             </div>
         </div>
     </nav>
+
+    <div class="command-palette-backdrop" id="command-palette-backdrop" hidden>
+        <section class="command-palette" id="command-palette-dialog" role="dialog" aria-modal="true" aria-labelledby="command-palette-title" aria-describedby="command-palette-instructions" tabindex="-1">
+            <div class="command-palette-header">
+                <div>
+                    <p class="command-palette-eyebrow">Quick navigation</p>
+                    <h2 id="command-palette-title">Find something</h2>
+                </div>
+                <button class="command-palette-close" id="command-palette-close" type="button" aria-label="Close command palette">×</button>
+            </div>
+            <label class="visually-hidden" for="command-palette-input">Search sections, projects, skills and actions</label>
+            <input class="command-palette-input" id="command-palette-input" type="search" role="combobox" aria-expanded="false" autocomplete="off" spellcheck="false" placeholder="Search sections, projects, skills…" aria-autocomplete="list" aria-controls="command-palette-results">
+            <ul class="command-palette-results" id="command-palette-results" role="listbox" aria-label="Search results"></ul>
+            <p class="command-palette-status" id="command-palette-status" role="status" aria-live="polite"></p>
+            <p class="visually-hidden" id="command-palette-instructions">Use the up and down arrow keys to navigate, Enter to open, and Escape to close.</p>
+            <div class="command-palette-hints" aria-hidden="true">
+                <span>↑ ↓ navigate · Enter open</span>
+                <span><kbd>Esc</kbd> close</span>
+            </div>
+        </section>
+    </div>
 
     <header class="hero" id="home">
         <div class="container hero-inner">
@@ -1047,7 +2578,10 @@
                     <a class="hero-link" href="#about">Discover my work ↓</a>
                     <a class="hero-link hero-download"
                        href="./Padget_Callan_CV.pdf"
-                       download="Padget_Callan_CV.pdf">Download CV</a>
+                       download="Padget_Callan_CV.pdf"
+                       data-palette-action="download"
+                       data-palette-label="Download CV"
+                       data-palette-keywords="resume curriculum vitae PDF">Download CV</a>
                 </div>
             </div>
 
@@ -1065,6 +2599,102 @@
             </figure>
         </div>
     </header>
+
+    <section class="dashboard-overview container" id="dashboard-overview" aria-labelledby="dashboard-overview-title">
+        <div class="dashboard-overview-heading">
+            <p class="section-label">Your dashboard</p>
+            <h2 id="dashboard-overview-title">Explore my work</h2>
+            <p>Choose a tile to open a section. The tiles give you a quick snapshot of what you'll find inside.</p>
+            <button class="dashboard-tour-trigger" id="dashboard-tour-trigger" type="button" aria-haspopup="dialog" aria-controls="dashboard-tour-dialog" aria-expanded="false" hidden>
+                Take the tour (20s)
+            </button>
+        </div>
+        <div class="dashboard-tile-grid">
+            <a class="dashboard-tile" id="tile-about" href="#about" aria-controls="about" aria-expanded="false" data-dashboard-tile="about">
+                <span class="dashboard-tile-number">01</span>
+                <div><h3>About</h3><p class="dashboard-tile-preview">Psychology, representation and human-centred organisations.</p></div>
+                <span class="dashboard-tile-arrow" aria-hidden="true">↗</span>
+            </a>
+            <a class="dashboard-tile" id="tile-education" href="#education" aria-controls="education" aria-expanded="false" data-dashboard-tile="education">
+                <span class="dashboard-tile-number">02</span>
+                <div><h3>Education</h3><p class="dashboard-tile-preview">MSc at UCL · BS Psychology at WSU.</p></div>
+                <span class="dashboard-tile-arrow" aria-hidden="true">↗</span>
+            </a>
+            <a class="dashboard-tile dashboard-tile-experience" id="tile-experience" href="#experience" aria-controls="experience" aria-expanded="false" data-dashboard-tile="experience">
+                <span class="dashboard-tile-number">03</span>
+                <div><h3>Experience</h3><p class="dashboard-tile-preview"><span data-count-up="4" data-count-suffix=" roles">4 roles</span> · Coaching, admissions, research and teaching.</p></div>
+                <span class="dashboard-tile-arrow" aria-hidden="true">↗</span>
+            </a>
+            <a class="dashboard-tile dashboard-tile-projects" id="tile-projects" href="#projects" aria-controls="projects" aria-expanded="false" data-dashboard-tile="projects">
+                <span class="dashboard-tile-number">04</span>
+                <div><h3>Projects</h3><p class="dashboard-tile-preview">Game of Thrones network analysis · work-style quiz · attrition model explorer.</p></div>
+                <span class="dashboard-tile-arrow" aria-hidden="true">↗</span>
+            </a>
+            <a class="dashboard-tile" id="tile-research" href="#research" aria-controls="research" aria-expanded="false" data-dashboard-tile="research">
+                <span class="dashboard-tile-number">07</span>
+                <div><h3>Research</h3><p class="dashboard-tile-preview">People analytics, workplace behaviour and evidence-informed decisions.</p></div>
+                <span class="dashboard-tile-arrow" aria-hidden="true">↗</span>
+            </a>
+            <a class="dashboard-tile" id="tile-certifications" href="#certifications" aria-controls="certifications" aria-expanded="false" data-dashboard-tile="certifications">
+                <span class="dashboard-tile-number">08</span>
+                <div><h3>Certifications</h3><p class="dashboard-tile-preview"><span data-count-up="3" data-count-suffix=" DataCamp courses">3 DataCamp courses</span> · Python and data science.</p></div>
+                <span class="dashboard-tile-arrow" aria-hidden="true">↗</span>
+            </a>
+            <a class="dashboard-tile" id="tile-contact" href="#contact" aria-controls="contact" aria-expanded="false" data-dashboard-tile="contact">
+                <span class="dashboard-tile-number">09</span>
+                <div><h3>Contact</h3><p class="dashboard-tile-preview">Connect on LinkedIn or GitHub.</p></div>
+                <span class="dashboard-tile-arrow" aria-hidden="true">↗</span>
+            </a>
+            <article class="dashboard-tile dashboard-live-tile" aria-labelledby="github-live-title">
+                <div class="live-stats-heading">
+                    <div>
+                        <span class="dashboard-tile-number">LIVE</span>
+                        <h3 id="github-live-title">Live from GitHub</h3>
+                    </div>
+                    <span class="live-repo-count" id="github-repo-count">Public repos: —</span>
+                </div>
+                <div class="live-stats-grid">
+                    <div class="live-stat-block">
+                        <p class="live-stat-label">Languages by bytes</p>
+                        <div class="language-breakdown" id="github-language-breakdown" role="img" aria-label="Language breakdown unavailable">
+                            <span class="live-stat-empty">Language data unavailable</span>
+                        </div>
+                        <ul class="language-legend" id="github-language-legend" aria-label="Language byte breakdown">
+                            <li>Language data unavailable</li>
+                        </ul>
+                    </div>
+                    <div class="live-stat-block">
+                        <p class="live-stat-label">Commits · last 30 days</p>
+                        <p class="commit-total" id="github-commit-total">—</p>
+                        <svg class="commit-sparkline" id="github-commit-sparkline" viewBox="0 0 220 54" role="img" aria-label="Commit activity unavailable">
+                            <polyline points=""></polyline>
+                        </svg>
+                    </div>
+                </div>
+                <p class="latest-project" id="github-latest-project">Latest project: No public project data yet.</p>
+                <a class="live-script-link" href="https://github.com/pecallan/pecallan.github.io/blob/main/scripts/update_stats.py" target="_blank" rel="noopener noreferrer">Updated daily by a Python script ↗</a>
+            </article>
+        </div>
+    </section>
+
+    <div class="dashboard-tour-overlay" id="dashboard-tour-overlay" hidden>
+        <div class="dashboard-tour-spotlight" id="dashboard-tour-spotlight" aria-hidden="true"></div>
+        <section class="dashboard-tour-dialog" id="dashboard-tour-dialog" role="dialog" aria-modal="true" aria-labelledby="dashboard-tour-caption" aria-describedby="dashboard-tour-description" tabindex="-1">
+            <p class="dashboard-tour-step-count" id="dashboard-tour-step-count" aria-live="polite"></p>
+            <h2 id="dashboard-tour-caption">Start here</h2>
+            <p class="dashboard-tour-description" id="dashboard-tour-description"></p>
+            <div class="dashboard-tour-controls">
+                <button id="dashboard-tour-back" type="button" disabled>Back</button>
+                <button id="dashboard-tour-skip" type="button">Skip</button>
+                <button class="dashboard-tour-next" id="dashboard-tour-next" type="button">Next</button>
+            </div>
+        </section>
+    </div>
+
+    <div class="panel-topbar" id="panel-topbar" hidden>
+        <button class="panel-back-button" id="back-to-overview" type="button">← Back to overview</button>
+        <span class="section-label" id="active-panel-label" aria-live="polite"></span>
+    </div>
 
     <main id="main-content" tabindex="-1">
 
@@ -1191,7 +2821,7 @@
                 </p>
 
                 <div class="project-grid">
-                    <article class="project-card">
+                    <article class="project-card" data-palette-kind="Project" data-palette-target="network-story" data-palette-keywords="Game of Thrones character relationships network analysis D3 centrality bridges clusters data visualisation">
                         <div class="project-preview">
                             <img src="images/network-preview.jpg"
                                  alt="Preview of a character network and centrality comparison chart"
@@ -1206,30 +2836,116 @@
 
                         <div class="project-details">
                             <p>
-                                Explores character relationships through
-                                degree centrality, brokerage and eigenvector
-                                centrality. Built with Python and Plotly, the
-                                interactive visualisation lets visitors compare
-                                these measures across characters.
+                                Follow the character network from its full
+                                shape to its clusters, bridges and most
+                                connected character. Each step links the
+                                analysis to informal influence inside
+                                organisations.
                             </p>
 
-                            <ul class="project-skills" aria-label="Project skills">
-                                <li>Python</li>
+                            <ul class="project-skills" aria-label="Project skills" data-palette-skills="projects">
+                                <li>D3.js</li>
                                 <li>Network Analysis</li>
                                 <li>Centrality Measures</li>
+                                <li>People Analytics</li>
                                 <li>Plotly</li>
                                 <li>Data Visualisation</li>
                             </ul>
 
-                            <a class="project-link"
-                               href="./charts/network%20(3).html"
-                               target="_blank"
-                               rel="noopener noreferrer">
-                                Explore interactive visualisation →
-                            </a>
+                            <div class="network-project-links">
+                                <a class="project-link" href="#network-story">Scroll through the story ↓</a>
+                                <a class="project-link"
+                                   href="./charts/network%20(3).html"
+                                   target="_blank"
+                                   rel="noopener noreferrer">
+                                    Open original interactive chart ↗
+                                </a>
+                            </div>
                         </div>
                     </article>
                 </div>
+
+                <div class="network-story-heading" id="network-story">
+                    <p class="section-label">Scrollytelling feature</p>
+                    <h3>Influence is a network.</h3>
+                    <p>As you scroll, the map moves from the whole character network to its communities, bridges and most connected character. Each step connects the method to informal influence inside organisations.</p>
+                </div>
+
+                <div class="network-scrolly" aria-label="Four steps through the Game of Thrones character network">
+                    <figure class="network-chart-panel" aria-labelledby="network-chart-title">
+                        <div class="network-chart-heading">
+                            <div>
+                                <p class="section-label">The map</p>
+                                <h3 id="network-chart-title">One story, many ties</h3>
+                            </div>
+                            <span class="network-step-count" id="network-step-count">01 / 04</span>
+                        </div>
+                        <p class="network-chart-caption" id="network-chart-caption">Every character and co-mention link</p>
+                        <svg class="network-chart" id="network-chart" viewBox="0 0 860 650" role="img" aria-labelledby="network-svg-title network-svg-description">
+                            <title id="network-svg-title">Game of Thrones character network</title>
+                            <desc id="network-svg-description">A force-directed map of 107 characters connected by 352 weighted co-mention links. Scroll to highlight communities, bridges and the character with the most distinct connections.</desc>
+                        </svg>
+                        <p class="network-chart-status" id="network-chart-status" role="status" aria-live="polite">Preparing the network…</p>
+                        <div class="network-legend">
+                            <span><i class="legend-line"></i> Link width = co-mention frequency</span>
+                            <span id="network-legend-state">All characters shown</span>
+                        </div>
+                        <figcaption class="network-method-note">
+                            Data: Andrew Beveridge and Jie Shan (2016), <i>Network of Thrones</i>, based on <i>A Storm of Swords</i>.
+                            <a href="https://github.com/mathbeveridge/asoiaf" target="_blank" rel="noopener noreferrer">Source</a> ·
+                            Data and adapted visualisation: <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="license noopener noreferrer">CC BY-NC-SA 4.0</a>.
+                            Changes: scroll-driven highlights, weighted label-propagation communities, and unweighted degree and betweenness measures; original edge weights unchanged.
+                        </figcaption>
+                    </figure>
+
+                    <div class="network-steps">
+                        <article class="network-step is-active" data-network-step="network" aria-current="step">
+                            <p class="network-step-number">01 <span>· Start with the whole</span></p>
+                            <h4>A web of co-mentions</h4>
+                            <p>Each dot is a character. A line joins two names appearing within 15 words in the text; a thicker line means that happens more often. This maps co-mentions, not friendships.</p>
+                            <div class="workplace-note">
+                                <span class="note-label">At work</span>
+                                <p>A similar map can start with voluntary collaboration or advice-seeking ties to reveal how work moves beyond the org chart.</p>
+                            </div>
+                        </article>
+
+                        <article class="network-step" data-network-step="communities">
+                            <p class="network-step-number">02 <span>· Find the clusters</span></p>
+                            <h4>Groups emerge from ties</h4>
+                            <p>Weighted label propagation highlights communities: characters with strong connections to one another. The colours are inferred from the network, not assigned to houses.</p>
+                            <div class="workplace-note">
+                                <span class="note-label">At work</span>
+                                <p>Communities in collaboration or advice networks can reveal informal peer groups, including connections that cross formal departments.</p>
+                            </div>
+                        </article>
+
+                        <article class="network-step" data-network-step="bridges">
+                            <p class="network-step-number">03 <span>· Trace the bridges</span></p>
+                            <h4>Who connects the groups?</h4>
+                            <p>Betweenness highlights characters that sit on many shortest routes through the network. These bridges can connect otherwise less-connected parts of the story.</p>
+                            <p class="network-result" id="network-broker-results">Calculating the leading bridges…</p>
+                            <div class="workplace-note">
+                                <span class="note-label">At work</span>
+                                <p>Bridge roles can surface people who share knowledge across teams. That contribution may be invisible in titles and can become a single point of overload.</p>
+                            </div>
+                        </article>
+
+                        <article class="network-step" data-network-step="central">
+                            <p class="network-step-number">04 <span>· Measure direct reach</span></p>
+                            <h4>Most connected ≠ most powerful</h4>
+                            <p>Degree centrality counts distinct neighbours. It highlights the character with the widest direct reach here — a different question from who bridges groups or holds formal authority.</p>
+                            <p class="network-result" id="network-central-result">Calculating the most connected character…</p>
+                            <div class="workplace-note">
+                                <span class="note-label">At work</span>
+                                <p>Centrality can help find informal hubs for listening or sharing information. It is not a measure of performance, influence quality or leadership potential.</p>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+
+                <p class="network-method-note">
+                    <strong>Read with care:</strong> this dataset covers <i>A Storm of Swords</i> only. It links names that appear near one another, not people who necessarily meet or agree; links with fewer than four co-mentions are omitted, and first names can be ambiguous. For organisations, use a clear purpose, appropriate consent and privacy protections; never turn network scores into employee rankings.
+                </p>
 
                 <div class="currently-building" aria-labelledby="currently-building-title">
                     <div class="currently-building-heading">
@@ -1252,9 +2968,172 @@
             </div>
         </section>
 
+        <section class="alternate" id="work-style-quiz">
+            <div class="container">
+                <div class="work-style-intro">
+                    <p class="section-label">05 / Just for fun</p>
+                    <h2>What's your work style?</h2>
+                    <p class="section-intro">Eight quick sliders make a playful snapshot across five simplified Big Five traits. Go with your first instinct.</p>
+                    <p class="quiz-disclaimer" id="quiz-disclaimer">For fun only — this is not a validated assessment.</p>
+                    <p class="quiz-privacy" id="quiz-privacy">Your answers are not stored or sent anywhere; they are used only in this page to calculate your result.</p>
+                    <p class="quiz-range-ends"><span>1 = Not like me</span><span>5 = Very like me</span></p>
+                </div>
+
+                <form class="work-style-form" id="work-style-form" aria-describedby="quiz-disclaimer quiz-privacy">
+                    <div class="quiz-question-grid">
+                        <fieldset class="work-style-question">
+                            <legend>I'm curious about ideas that are new or unfamiliar.</legend>
+                            <input id="style-q1" name="style-q1" type="range" min="1" max="5" step="1" value="3" data-trait="openness" aria-label="Curiosity about new or unfamiliar ideas, from 1 to 5">
+                            <div class="quiz-range-ends"><span>Not like me</span><output for="style-q1">3</output><span>Very like me</span></div>
+                        </fieldset>
+                        <fieldset class="work-style-question">
+                            <legend>I like making a plan and following it through.</legend>
+                            <input id="style-q2" name="style-q2" type="range" min="1" max="5" step="1" value="3" data-trait="conscientiousness" aria-label="Planning and following through, from 1 to 5">
+                            <div class="quiz-range-ends"><span>Not like me</span><output for="style-q2">3</output><span>Very like me</span></div>
+                        </fieldset>
+                        <fieldset class="work-style-question">
+                            <legend>I get energy from sharing ideas with a group.</legend>
+                            <input id="style-q3" name="style-q3" type="range" min="1" max="5" step="1" value="3" data-trait="extraversion" aria-label="Energy from sharing ideas with a group, from 1 to 5">
+                            <div class="quiz-range-ends"><span>Not like me</span><output for="style-q3">3</output><span>Very like me</span></div>
+                        </fieldset>
+                        <fieldset class="work-style-question">
+                            <legend>I try to understand others' perspectives, even when I disagree.</legend>
+                            <input id="style-q4" name="style-q4" type="range" min="1" max="5" step="1" value="3" data-trait="agreeableness" aria-label="Understanding others' perspectives, from 1 to 5">
+                            <div class="quiz-range-ends"><span>Not like me</span><output for="style-q4">3</output><span>Very like me</span></div>
+                        </fieldset>
+                        <fieldset class="work-style-question">
+                            <legend>When plans change suddenly, I can usually stay composed.</legend>
+                            <input id="style-q5" name="style-q5" type="range" min="1" max="5" step="1" value="3" data-trait="stability" aria-label="Staying composed when plans change, from 1 to 5">
+                            <div class="quiz-range-ends"><span>Not like me</span><output for="style-q5">3</output><span>Very like me</span></div>
+                        </fieldset>
+                        <fieldset class="work-style-question">
+                            <legend>I enjoy trying an unexpected angle or a different way to solve a problem.</legend>
+                            <input id="style-q6" name="style-q6" type="range" min="1" max="5" step="1" value="3" data-trait="openness" aria-label="Trying unexpected approaches to problems, from 1 to 5">
+                            <div class="quiz-range-ends"><span>Not like me</span><output for="style-q6">3</output><span>Very like me</span></div>
+                        </fieldset>
+                        <fieldset class="work-style-question">
+                            <legend>People can count on me to finish the details I take on.</legend>
+                            <input id="style-q7" name="style-q7" type="range" min="1" max="5" step="1" value="3" data-trait="conscientiousness" aria-label="Following through on details, from 1 to 5">
+                            <div class="quiz-range-ends"><span>Not like me</span><output for="style-q7">3</output><span>Very like me</span></div>
+                        </fieldset>
+                        <fieldset class="work-style-question">
+                            <legend>I'm comfortable speaking up early in a new group.</legend>
+                            <input id="style-q8" name="style-q8" type="range" min="1" max="5" step="1" value="3" data-trait="extraversion" aria-label="Speaking up in a new group, from 1 to 5">
+                            <div class="quiz-range-ends"><span>Not like me</span><output for="style-q8">3</output><span>Very like me</span></div>
+                        </fieldset>
+                    </div>
+                    <button class="project-link quiz-submit" type="submit">Reveal my work style ✨</button>
+                </form>
+
+                <div class="quiz-results" id="work-style-results" hidden aria-labelledby="work-style-result-title">
+                    <div class="quiz-result-heading">
+                        <p class="section-label">Your playful snapshot</p>
+                        <h3 id="work-style-result-title">The Strategic Connector</h3>
+                        <p id="work-style-result-summary"></p>
+                    </div>
+                    <div class="quiz-result-grid">
+                        <div class="quiz-chart-wrap">
+                            <canvas id="work-style-chart" role="img" aria-label="Radar chart showing your five simplified Big Five trait scores">
+                                Radar chart of your five trait scores. The same scores are listed alongside the chart.
+                            </canvas>
+                            <p class="quiz-chart-status" id="work-style-chart-status" role="status" aria-live="polite"></p>
+                        </div>
+                        <div class="quiz-score-list" id="work-style-score-list" role="list" aria-label="Trait scores"></div>
+                    </div>
+                    <p class="quiz-analyst-note">
+                        <strong>How a people analyst would use this</strong>
+                        This tiny self-report quiz has untested reliability and validity, and is vulnerable to self-report bias (for example, answering in a socially desirable way). Mood, context and interpretation also matter; the single-item traits are especially noisy. An analyst would treat results as a conversation starter, check a measure's reliability and validity for its purpose, and combine multiple job-related evidence sources. Personality data should never be used alone for hiring.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section id="attrition-explorer">
+            <div class="container">
+                <div class="attrition-intro">
+                    <p class="section-label">06 / Synthetic model demo</p>
+                    <h2>Attrition Risk Explorer</h2>
+                    <p class="section-intro">Adjust five fictional workforce signals and watch a toy model respond. This is a demonstration of logistic regression, not a forecast about any real person or organisation.</p>
+                    <p class="attrition-synthetic-note">Synthetic data only · No employee records</p>
+                </div>
+
+                <div class="attrition-explorer-grid">
+                    <div class="attrition-controls">
+                        <div class="attrition-panel-heading">
+                            <h3>Try a scenario</h3>
+                            <p>Changes update the illustrative model live.</p>
+                        </div>
+
+                        <label class="attrition-control" for="attrition-engagement">
+                            <span class="attrition-control-heading"><span>Engagement</span><output id="attrition-engagement-output" for="attrition-engagement">3 / 5</output></span>
+                            <input id="attrition-engagement" type="range" min="1" max="5" step="1" value="3" data-feature="engagement">
+                            <span class="attrition-control-hint"><span>Low</span><span>High</span></span>
+                        </label>
+
+                        <label class="attrition-control" for="attrition-workload">
+                            <span class="attrition-control-heading"><span>Workload hours / week</span><output id="attrition-workload-output" for="attrition-workload">42 hours</output></span>
+                            <input id="attrition-workload" type="range" min="20" max="70" step="1" value="42" data-feature="workload_hours">
+                            <span class="attrition-control-hint"><span>20 hours</span><span>70 hours</span></span>
+                        </label>
+
+                        <label class="attrition-control" for="attrition-tenure">
+                            <span class="attrition-control-heading"><span>Tenure</span><output id="attrition-tenure-output" for="attrition-tenure">5 years</output></span>
+                            <input id="attrition-tenure" type="range" min="0" max="20" step="1" value="5" data-feature="tenure_years">
+                            <span class="attrition-control-hint"><span>New</span><span>20 years</span></span>
+                        </label>
+
+                        <label class="attrition-control" for="attrition-manager-support">
+                            <span class="attrition-control-heading"><span>Manager support</span><output id="attrition-manager-output" for="attrition-manager-support">3 / 5</output></span>
+                            <input id="attrition-manager-support" type="range" min="1" max="5" step="1" value="3" data-feature="manager_support">
+                            <span class="attrition-control-hint"><span>Low</span><span>High</span></span>
+                        </label>
+
+                        <label class="attrition-control" for="attrition-pay">
+                            <span class="attrition-control-heading"><span>Pay vs. market</span><output id="attrition-pay-output" for="attrition-pay">100% (at market)</output></span>
+                            <input id="attrition-pay" type="range" min="80" max="120" step="1" value="100" data-feature="pay_vs_market">
+                            <span class="attrition-control-hint"><span>80% · below</span><span>120% · above</span></span>
+                        </label>
+                    </div>
+
+                    <div class="attrition-results-panel">
+                        <div class="attrition-panel-heading">
+                            <h3>Illustrative probability</h3>
+                            <p>Predicted chance in this synthetic model only</p>
+                        </div>
+                        <div class="attrition-gauge" id="attrition-gauge" role="img" aria-label="Synthetic model probability is loading">
+                            <svg viewBox="0 0 200 120" aria-hidden="true">
+                                <path class="attrition-gauge-track" d="M 20 100 A 80 80 0 0 1 180 100"></path>
+                                <path class="attrition-gauge-value" id="attrition-gauge-value" d="M 20 100 A 80 80 0 0 1 180 100"></path>
+                            </svg>
+                            <div class="attrition-gauge-reading">
+                                <strong id="attrition-probability">--%</strong>
+                                <span>synthetic model output</span>
+                            </div>
+                        </div>
+                        <p class="attrition-live-status" id="attrition-live-status" role="status" aria-live="polite">Loading the synthetic model coefficients…</p>
+                        <h4 class="attrition-chart-heading">What moves the estimate?</h4>
+                        <p class="attrition-chart-note">Signed contributions to log-odds vs. the synthetic training average. Positive raises the model output; negative lowers it. These are associations in invented data, not causes.</p>
+                        <div class="attrition-bar-chart">
+                            <canvas id="attrition-contributions-chart" aria-hidden="true"></canvas>
+                        </div>
+                        <ul class="attrition-factor-list" id="attrition-factor-list" aria-label="Factor contributions"></ul>
+                    </div>
+                </div>
+
+                <details class="attrition-how">
+                    <summary>How this works</summary>
+                    <p>A Python notebook creates fictional examples and trains a logistic regression. This page reads the exported JSON coefficients. For each slider, JavaScript compares its value with the synthetic-data average, applies the model's coefficient, adds the results, then uses a sigmoid function to turn that total into a probability between 0% and 100%.</p>
+                    <p>The bars show each feature's signed contribution to the model's log-odds relative to the synthetic average. They explain the calculation, not what would cause a real person to leave. The training patterns, coefficients and probabilities are invented and unvalidated.</p>
+                    <p>Reproducibility: <a href="./projects/attrition/attrition_model.ipynb">training notebook</a> · <a href="./projects/attrition/coefficients.json">exported coefficients</a>.</p>
+                </details>
+
+                <p class="attrition-ethics-note"><strong>Ethical use:</strong> Do not use this demo or its scores to assess, rank or make decisions about employees. Real attrition data can encode structural inequities, and predictions can stigmatise people or prompt harmful interventions. Any real people analytics should have a clear supportive purpose, strong privacy safeguards, validation, human oversight and meaningful employee involvement; never use personality or attrition predictions alone for hiring or other employment decisions.</p>
+            </div>
+        </section>
+
         <section id="research">
             <div class="container">
-                <p class="section-label">05 / Research profile</p>
+                <p class="section-label">07 / Research profile</p>
                 <h2>Research profile</h2>
 
                 <p class="section-intro">
@@ -1275,7 +3154,7 @@
                         thoughtful, evidence-based organisational decisions.
                     </p>
 
-                    <div class="interest-list">
+                    <div class="interest-list" data-palette-skills="research">
                         <span>People Analytics</span>
                         <span>Organisational Behaviour</span>
                         <span>Human-Centred Management</span>
@@ -1328,7 +3207,7 @@
 
         <section id="certifications">
             <div class="container">
-                <p class="section-label">06 / Certifications</p>
+                <p class="section-label">08 / Certifications</p>
                 <h2>Certifications</h2>
                 <p class="certification-subheading">DataCamp - Python &amp; Data Science</p>
                 <p class="section-intro">
@@ -1385,7 +3264,7 @@
 
         <section class="alternate" id="contact">
             <div class="container">
-                <p class="section-label">07 / Contact</p>
+                <p class="section-label">09 / Contact</p>
                 <h2>Let's connect</h2>
                 <p class="section-intro">
                     Recruiters, researchers and potential collaborators
@@ -1398,7 +3277,14 @@
                     <a class="project-link"
                        href="https://www.linkedin.com/in/padget-callan/"
                        target="_blank"
-                       rel="noopener noreferrer">LinkedIn ↗</a>
+                       rel="noopener noreferrer"
+                       data-palette-action="linkedin"
+                       data-palette-label="Open LinkedIn"
+                       data-palette-keywords="profile social network">LinkedIn ↗</a>
+                    <a class="project-link"
+                       href="mailto:padgetcallan@gmail.com"
+                       data-palette-action="email"
+                       data-palette-label="Email me">Email me ↗</a>
                     <a class="project-link"
                        href="https://github.com/pecallan"
                        target="_blank"
@@ -1409,10 +3295,1941 @@
 
     </main>
 
+    <nav class="panel-navigation" id="panel-navigation" aria-label="Section navigation" hidden>
+        <button id="panel-previous" type="button" aria-label="Previous section">← Previous section</button>
+        <button id="panel-next" type="button" aria-label="Next section">Next section →</button>
+    </nav>
+
     <footer>
         <p>© 2026 Padget Callan · Academic & Professional Portfolio</p>
     </footer>
 
+    <script type="text/csv" id="network-edge-data">Source,Target,Weight
+Aemon,Grenn,5
+Aemon,Samwell,31
+Aerys,Jaime,18
+Aerys,Robert,6
+Aerys,Tyrion,5
+Aerys,Tywin,8
+Alliser,Mance,5
+Amory,Oberyn,5
+Arya,Anguy,11
+Arya,Beric,23
+Arya,Bran,9
+Arya,Brynden,6
+Arya,Cersei,5
+Arya,Gendry,43
+Arya,Gregor,7
+Arya,Jaime,11
+Arya,Joffrey,6
+Arya,Jon,7
+Arya,Rickon,8
+Arya,Robert,4
+Arya,Roose,5
+Arya,Sandor,46
+Arya,Thoros,18
+Arya,Tyrion,5
+Balon,Loras,4
+Belwas,Barristan,18
+Belwas,Illyrio,10
+Beric,Anguy,4
+Beric,Gendry,4
+Beric,Thoros,21
+Bran,Hodor,96
+Bran,Jojen,46
+Bran,Jon,12
+Bran,Luwin,4
+Bran,Meera,54
+Bran,Nan,14
+Bran,Rickon,35
+Bran,Samwell,11
+Bran,Theon,11
+Brienne,Loras,7
+Bronn,Gregor,5
+Bronn,Podrick,19
+Brynden,Lothar,4
+Brynden,Walder,5
+Catelyn,Bran,4
+Catelyn,Brienne,7
+Catelyn,Brynden,8
+Catelyn,Cersei,4
+Catelyn,Edmure,16
+Catelyn,Hoster,9
+Catelyn,Jaime,19
+Catelyn,Jeyne,10
+Catelyn,Lysa,8
+Catelyn,Petyr,5
+Catelyn,Robb,43
+Catelyn,Roose,4
+Catelyn,Roslin,6
+Catelyn,Sansa,8
+Catelyn,Stannis,4
+Catelyn,Tyrion,5
+Catelyn,Walder,19
+Cersei,Brienne,5
+Cersei,Bronn,4
+Cersei,Elia,4
+Cersei,Gregor,6
+Cersei,Ilyn,7
+Cersei,Jaime,36
+Cersei,Joffrey,23
+Cersei,Meryn,10
+Cersei,Pycelle,4
+Cersei,Robert,16
+Cersei,Sandor,6
+Cersei,Shae,4
+Cersei,Tyrion,46
+Cersei,Varys,4
+Craster,Karl,6
+Daario,Drogo,4
+Daario,Irri,5
+Daenerys,Aegon,8
+Daenerys,Barristan,20
+Daenerys,Belwas,26
+Daenerys,Daario,14
+Daenerys,Drogo,18
+Daenerys,Irri,17
+Daenerys,Jorah,47
+Daenerys,Kraznys,10
+Daenerys,Missandei,26
+Daenerys,Rakharo,7
+Daenerys,Rhaegar,12
+Daenerys,Robert,5
+Daenerys,Viserys,8
+Daenerys,Worm,14
+Davos,Cressen,4
+Davos,Salladhor,16
+Eddard,Arya,18
+Eddard,Beric,8
+Eddard,Bran,15
+Eddard,Catelyn,5
+Eddard,Cersei,6
+Eddard,Jaime,6
+Eddard,Jon,8
+Eddard,Rickon,8
+Eddard,Robb,13
+Eddard,Robert,10
+Eddard,Sandor,5
+Eddard,Sansa,6
+Eddison,Grenn,8
+Edmure,Brynden,7
+Edmure,Lothar,4
+Edmure,Roslin,16
+Edmure,Walder,9
+Gendry,Thoros,7
+Gilly,Craster,17
+Gregor,Elia,9
+Gregor,Ilyn,7
+Gregor,Meryn,7
+Gregor,Oberyn,24
+Gregor,Sandor,12
+Hodor,Jojen,35
+Hodor,Meera,41
+Hoster,Edmure,9
+Irri,Drogo,7
+Jaime,Balon,6
+Jaime,Barristan,4
+Jaime,Brienne,88
+Jaime,Edmure,5
+Jaime,Elia,4
+Jaime,Gregor,6
+Jaime,Joffrey,15
+Jaime,Loras,16
+Jaime,Meryn,11
+Jaime,Qyburn,11
+Jaime,Renly,7
+Jaime,Robert,17
+Jaime,Stannis,5
+Jaime,Tommen,8
+Jaime,Tyrion,31
+Janos,Alliser,9
+Janos,Bowen,5
+Janos,Mance,4
+Joffrey,Gregor,5
+Joffrey,Ilyn,4
+Joffrey,Kevan,8
+Joffrey,Loras,7
+Joffrey,Margaery,28
+Joffrey,Meryn,5
+Joffrey,Myrcella,5
+Joffrey,Oberyn,4
+Joffrey,Sandor,14
+Joffrey,Stannis,10
+Joffrey,Tommen,9
+Joffrey,Tyrion,54
+Jojen,Meera,33
+Jojen,Samwell,11
+Jon,Aemon,30
+Jon,Alliser,15
+Jon,Craster,7
+Jon,Dalla,6
+Jon,Eddison,4
+Jon,Gilly,9
+Jon,Grenn,25
+Jon,Janos,8
+Jon,Mance,69
+Jon,Meera,4
+Jon,Melisandre,7
+Jon,Orell,6
+Jon,Qhorin,31
+Jon,Rattleshirt,20
+Jon,Robert,5
+Jon,Samwell,52
+Jon,Stannis,9
+Jon,Styr,16
+Jon,Theon,8
+Jon,Val,12
+Jon,Ygritte,54
+Jon Arryn,Lysa,5
+Jon Arryn,Robert,6
+Jorah,Barristan,11
+Jorah,Belwas,13
+Jorah,Daario,7
+Jorah,Drogo,6
+Kevan,Lancel,7
+Kevan,Varys,5
+Loras,Margaery,9
+Loras,Olenna,5
+Lothar,Roslin,4
+Luwin,Nan,4
+Lysa,Cersei,4
+Lysa,Hoster,6
+Lysa,Marillion,10
+Lysa,Petyr,29
+Lysa,Robert Arryn,9
+Lysa,Tyrion,5
+Lysa,Tywin,4
+Mance,Craster,11
+Mance,Dalla,8
+Mance,Gilly,7
+Mance,Qhorin,10
+Mance,Rattleshirt,9
+Mance,Styr,7
+Mance,Val,8
+Mance,Ygritte,12
+Meera,Samwell,7
+Melisandre,Davos,30
+Melisandre,Samwell,5
+Meryn,Ilyn,5
+Missandei,Irri,4
+Myrcella,Tommen,5
+Myrcella,Tyrion,4
+Oberyn,Ellaria,6
+Oberyn,Mace,6
+Podrick,Margaery,4
+Rattleshirt,Qhorin,6
+Renly,Loras,8
+Renly,Margaery,7
+Renly,Varys,4
+Rhaegar,Barristan,5
+Rhaegar,Elia,7
+Rhaegar,Jorah,5
+Rhaegar,Robert,6
+Rickard,Brynden,4
+Rickon,Theon,8
+Robb,Arya,15
+Robb,Balon,6
+Robb,Bran,23
+Robb,Brienne,6
+Robb,Brynden,17
+Robb,Edmure,32
+Robb,Hodor,5
+Robb,Jaime,15
+Robb,Jeyne,18
+Robb,Joffrey,10
+Robb,Jon,14
+Robb,Lothar,10
+Robb,Petyr,5
+Robb,Ramsay,4
+Robb,Rickard,7
+Robb,Rickon,15
+Robb,Roose,4
+Robb,Sansa,15
+Robb,Stannis,4
+Robb,Theon,11
+Robb,Tyrion,12
+Robb,Tywin,12
+Robb,Walder,26
+Robert,Aemon,4
+Robert,Barristan,5
+Robert,Renly,4
+Robert,Stannis,5
+Robert,Thoros,4
+Robert Arryn,Marillion,4
+Roose,Brienne,4
+Samwell,Bowen,6
+Samwell,Craster,34
+Samwell,Eddison,12
+Samwell,Gilly,36
+Samwell,Grenn,43
+Samwell,Janos,6
+Samwell,Mance,10
+Samwell,Qhorin,5
+Sandor,Beric,15
+Sandor,Gendry,5
+Sandor,Ilyn,4
+Sandor,Meryn,4
+Sandor,Robert,6
+Sandor,Thoros,10
+Sansa,Arya,22
+Sansa,Bran,10
+Sansa,Brienne,5
+Sansa,Cersei,16
+Sansa,Jaime,10
+Sansa,Joffrey,35
+Sansa,Jon,4
+Sansa,Kevan,5
+Sansa,Loras,14
+Sansa,Lysa,28
+Sansa,Margaery,36
+Sansa,Marillion,9
+Sansa,Myrcella,4
+Sansa,Olenna,7
+Sansa,Petyr,28
+Sansa,Podrick,8
+Sansa,Renly,4
+Sansa,Rickon,7
+Sansa,Robert,5
+Sansa,Robert Arryn,6
+Sansa,Sandor,6
+Sansa,Shae,8
+Sansa,Tyrion,77
+Shae,Chataya,4
+Shae,Varys,8
+Shireen,Davos,5
+Stannis,Aemon,4
+Stannis,Balon,4
+Stannis,Davos,32
+Stannis,Melisandre,20
+Stannis,Renly,15
+Stannis,Samwell,13
+Tommen,Margaery,5
+Tyrion,Balon,4
+Tyrion,Bronn,31
+Tyrion,Chataya,5
+Tyrion,Doran,5
+Tyrion,Elia,5
+Tyrion,Ellaria,4
+Tyrion,Gregor,22
+Tyrion,Ilyn,5
+Tyrion,Janos,5
+Tyrion,Kevan,11
+Tyrion,Loras,6
+Tyrion,Mace,9
+Tyrion,Margaery,7
+Tyrion,Meryn,5
+Tyrion,Oberyn,25
+Tyrion,Petyr,12
+Tyrion,Podrick,28
+Tyrion,Pycelle,11
+Tyrion,Renly,6
+Tyrion,Robert,9
+Tyrion,Sandor,4
+Tyrion,Shae,21
+Tyrion,Stannis,6
+Tyrion,Varys,18
+Tywin,Balon,5
+Tywin,Brynden,4
+Tywin,Cersei,16
+Tywin,Gregor,7
+Tywin,Jaime,13
+Tywin,Joffrey,13
+Tywin,Kevan,14
+Tywin,Mace,5
+Tywin,Oberyn,6
+Tywin,Petyr,4
+Tywin,Podrick,5
+Tywin,Pycelle,5
+Tywin,Robert,11
+Tywin,Stannis,15
+Tywin,Tommen,4
+Tywin,Tyrion,39
+Tywin,Val,4
+Tywin,Varys,6
+Tywin,Walder,4
+Val,Dalla,7
+Varys,Pycelle,4
+Viserys,Rhaegar,7
+Viserys,Tyrion,4
+Walder,Lothar,12
+Walder,Petyr,6
+Walder,Roslin,6
+Walton,Jaime,10
+Ygritte,Qhorin,7
+Ygritte,Rattleshirt,9
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
+    <script>
+        (() => {
+            const chart = document.getElementById("network-chart");
+            if (!chart) return;
+
+            const status = document.getElementById("network-chart-status");
+            const stepCount = document.getElementById("network-step-count");
+            const caption = document.getElementById("network-chart-caption");
+            const legend = document.getElementById("network-legend-state");
+            const steps = Array.from(document.querySelectorAll("[data-network-step]"));
+            if (!window.d3) {
+                status.textContent = "The D3 chart library could not be loaded. Check your internet connection and reload.";
+                return;
+            }
+
+            const width = 860;
+            const height = 650;
+            const svg = d3.select(chart);
+            const color = d3.scaleOrdinal(d3.schemeTableau10);
+            const stepLabels = { network: "01 / 04", communities: "02 / 04", bridges: "03 / 04", central: "04 / 04" };
+            const edgeText = document.getElementById("network-edge-data").textContent.trim();
+            const edges = d3.csvParse(edgeText, row => ({
+                source: row.Source,
+                target: row.Target,
+                weight: Number(row.Weight)
+            }));
+            const ids = new Set();
+            edges.forEach(edge => {
+                ids.add(edge.source);
+                ids.add(edge.target);
+            });
+            const nodes = Array.from(ids, id => ({ id }));
+            const neighbours = new Map(nodes.map(node => [node.id, new Set()]));
+            edges.forEach(edge => {
+                neighbours.get(edge.source).add(edge.target);
+                neighbours.get(edge.target).add(edge.source);
+            });
+            nodes.forEach(node => {
+                node.degree = neighbours.get(node.id).size;
+                node.radius = 3.5 + Math.sqrt(node.degree) * 1.15;
+            });
+
+            function calculateBetweenness() {
+                const adjacency = new Map(nodes.map(node => [node.id, []]));
+                edges.forEach(edge => {
+                    adjacency.get(edge.source).push(edge.target);
+                    adjacency.get(edge.target).push(edge.source);
+                });
+                const scores = new Map(nodes.map(node => [node.id, 0]));
+
+                nodes.forEach(source => {
+                    const predecessors = new Map(nodes.map(node => [node.id, []]));
+                    const pathCounts = new Map(nodes.map(node => [node.id, 0]));
+                    const distances = new Map(nodes.map(node => [node.id, -1]));
+                    const queue = [source.id];
+                    const stack = [];
+                    pathCounts.set(source.id, 1);
+                    distances.set(source.id, 0);
+
+                    for (let head = 0; head < queue.length; head += 1) {
+                        const current = queue[head];
+                        stack.push(current);
+                        adjacency.get(current).forEach(next => {
+                            if (distances.get(next) < 0) {
+                                distances.set(next, distances.get(current) + 1);
+                                queue.push(next);
+                            }
+                            if (distances.get(next) === distances.get(current) + 1) {
+                                pathCounts.set(next, pathCounts.get(next) + pathCounts.get(current));
+                                predecessors.get(next).push(current);
+                            }
+                        });
+                    }
+
+                    const dependencies = new Map(nodes.map(node => [node.id, 0]));
+                    while (stack.length) {
+                        const target = stack.pop();
+                        predecessors.get(target).forEach(previous => {
+                            const contribution = (pathCounts.get(previous) / pathCounts.get(target)) * (1 + dependencies.get(target));
+                            dependencies.set(previous, dependencies.get(previous) + contribution);
+                        });
+                        if (target !== source.id) {
+                            scores.set(target, scores.get(target) + dependencies.get(target));
+                        }
+                    }
+                });
+
+                const normalizer = 2 / ((nodes.length - 1) * (nodes.length - 2));
+                scores.forEach((value, id) => scores.set(id, (value / 2) * normalizer));
+                return scores;
+            }
+
+            function detectCommunities() {
+                const labels = new Map(nodes.map(node => [node.id, node.id]));
+                const adjacent = new Map(nodes.map(node => [node.id, []]));
+                edges.forEach(edge => {
+                    adjacent.get(edge.source).push({ id: edge.target, weight: edge.weight });
+                    adjacent.get(edge.target).push({ id: edge.source, weight: edge.weight });
+                });
+
+                for (let round = 0; round < 50; round += 1) {
+                    const order = nodes.map(node => node.id).sort();
+                    if (round % 2) order.reverse();
+                    let changed = false;
+                    order.forEach(id => {
+                        const totals = new Map();
+                        adjacent.get(id).forEach(neighbour => {
+                            const label = labels.get(neighbour.id);
+                            totals.set(label, (totals.get(label) || 0) + neighbour.weight);
+                        });
+                        const maxWeight = Math.max(...totals.values());
+                        const leaders = Array.from(totals.entries())
+                            .filter(([, weight]) => weight === maxWeight)
+                            .map(([label]) => label)
+                            .sort();
+                        const current = labels.get(id);
+                        const next = leaders.includes(current) ? current : leaders[0];
+                        if (next !== current) {
+                            labels.set(id, next);
+                            changed = true;
+                        }
+                    });
+                    if (!changed) break;
+                }
+                return labels;
+            }
+
+            const betweenness = calculateBetweenness();
+            nodes.forEach(node => { node.betweenness = betweenness.get(node.id); });
+            const rankedByDegree = nodes.slice().sort((a, b) => b.degree - a.degree || a.id.localeCompare(b.id));
+            rankedByDegree.forEach((node, index) => { node.degreeRank = index + 1; });
+            const rankedByBridge = nodes.slice().sort((a, b) => b.betweenness - a.betweenness || a.id.localeCompare(b.id));
+            const brokerIds = new Set(rankedByBridge.slice(0, 5).map(node => node.id));
+            const centralId = rankedByDegree[0].id;
+            const labelsByNode = detectCommunities();
+            const communityNames = Array.from(new Set(labelsByNode.values())).sort();
+            const communityIndex = new Map(communityNames.map((name, index) => [name, index]));
+            nodes.forEach(node => { node.community = communityIndex.get(labelsByNode.get(node.id)); });
+
+            const brokerList = document.createElement("ol");
+            rankedByBridge.slice(0, 5).forEach(node => {
+                const item = document.createElement("li");
+                item.textContent = `${node.id} · ${node.betweenness.toFixed(3)}`;
+                brokerList.appendChild(item);
+            });
+            document.getElementById("network-broker-results").replaceChildren(brokerList);
+            document.getElementById("network-central-result").textContent =
+                `${centralId} — ${rankedByDegree[0].degree} of ${nodes.length - 1} possible connections (degree centrality ${(rankedByDegree[0].degree / (nodes.length - 1)).toFixed(3)}).`;
+
+            const linkWidth = d3.scaleSqrt().domain(d3.extent(edges, edge => edge.weight)).range([0.6, 2.8]);
+            const drawing = svg.append("g");
+            const links = drawing.append("g")
+                .selectAll("line")
+                .data(edges)
+                .join("line")
+                .attr("stroke", "#8795a4")
+                .attr("stroke-width", edge => linkWidth(edge.weight));
+            const nodeGroups = drawing.append("g")
+                .selectAll("g")
+                .data(nodes)
+                .join("g")
+                .attr("class", "network-node")
+                .attr("tabindex", 0)
+                .attr("role", "img")
+                .attr("aria-label", node => `${node.id}: ${node.degree} distinct connections`);
+            nodeGroups.append("title")
+                .text(node => `${node.id} · ${node.degree} connections · betweenness ${node.betweenness.toFixed(3)}`);
+            const circles = nodeGroups.append("circle")
+                .attr("r", node => node.radius)
+                .attr("fill", "#7890a8");
+            const nameLabels = nodeGroups.append("text")
+                .attr("class", "network-node-label")
+                .attr("x", 7)
+                .attr("y", 3)
+                .text(node => node.id);
+            let activeState = "network";
+
+            function updateStory(state) {
+                activeState = state;
+                stepCount.textContent = stepLabels[state];
+                caption.textContent = {
+                    network: `${nodes.length} characters · ${edges.length} co-mention links`,
+                    communities: "Colours group characters by weighted network ties",
+                    bridges: "Top five bridge scores · edge weights do not set path length",
+                    central: "Degree centrality · count of distinct connections"
+                }[state];
+                legend.textContent = {
+                    network: "All characters shown",
+                    communities: `${communityNames.length} inferred communities · colours are not houses`,
+                    bridges: "Top five by unweighted betweenness",
+                    central: "Direct neighbours of the most connected character"
+                }[state];
+                links
+                    .attr("stroke", state === "bridges" ? "#b66f5c" : "#8795a4")
+                    .attr("stroke-opacity", edge => {
+                        if (state === "network") return 0.3;
+                        if (state === "communities") return 0.16;
+                        if (state === "bridges") return brokerIds.has(edge.source.id) || brokerIds.has(edge.target.id) ? 0.64 : 0.035;
+                        return edge.source.id === centralId || edge.target.id === centralId ? 0.68 : 0.035;
+                    });
+                circles
+                    .attr("fill", node => {
+                        if (state === "communities") return color(node.community);
+                        if (state === "bridges" && brokerIds.has(node.id)) return "#b66f5c";
+                        if (state === "central" && node.id === centralId) return "#b66f5c";
+                        return "#7890a8";
+                    })
+                    .attr("r", node => {
+                        if (state === "bridges" && brokerIds.has(node.id)) return 7 + Math.sqrt(node.betweenness) * 38;
+                        if (state === "central" && node.id === centralId) return 14;
+                        return node.radius;
+                    })
+                    .attr("opacity", node => {
+                        if (state === "bridges") return brokerIds.has(node.id) ? 1 : 0.14;
+                        if (state === "central") return node.id === centralId ? 1 : 0.16;
+                        return 0.9;
+                    });
+                nameLabels
+                    .attr("opacity", node => {
+                        if (state === "bridges") return brokerIds.has(node.id) ? 1 : 0;
+                        if (state === "central") return node.id === centralId ? 1 : 0;
+                        return node.degreeRank <= 10 ? 0.92 : 0;
+                    })
+                    .attr("font-weight", node => (
+                        (state === "central" && node.id === centralId) ||
+                        (state === "bridges" && brokerIds.has(node.id)) ? 700 : 500
+                    ));
+                steps.forEach(step => {
+                    const isActive = step.dataset.networkStep === state;
+                    step.classList.toggle("is-active", isActive);
+                    if (isActive) step.setAttribute("aria-current", "step");
+                    else step.removeAttribute("aria-current");
+                });
+                status.textContent = `Network updated: ${caption.textContent}.`;
+            }
+
+            const simulation = d3.forceSimulation(nodes)
+                .randomSource(d3.randomLcg(0.42))
+                .force("link", d3.forceLink(edges).id(node => node.id).distance(edge => 58 + (96 - edge.weight) * 0.35).strength(0.28))
+                .force("charge", d3.forceManyBody().strength(-78))
+                .force("center", d3.forceCenter(width / 2, height / 2))
+                .force("collide", d3.forceCollide(node => node.radius + 2).iterations(2));
+            const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+            function positionNetwork() {
+                nodes.forEach(node => {
+                    node.x = Math.max(12, Math.min(width - 12, node.x));
+                    node.y = Math.max(12, Math.min(height - 12, node.y));
+                });
+                links
+                    .attr("x1", edge => edge.source.x)
+                    .attr("y1", edge => edge.source.y)
+                    .attr("x2", edge => edge.target.x)
+                    .attr("y2", edge => edge.target.y);
+                nodeGroups.attr("transform", node => `translate(${node.x},${node.y})`);
+            }
+            if (reducedMotion) {
+                simulation.stop();
+                simulation.tick(180);
+                positionNetwork();
+            } else {
+                simulation.on("tick", positionNetwork);
+            }
+            updateStory(activeState);
+
+            if ("IntersectionObserver" in window) {
+                const visibleSteps = new Map(steps.map(step => [step, 0]));
+                const observer = new IntersectionObserver(entries => {
+                    entries.forEach(entry => {
+                        visibleSteps.set(entry.target, entry.isIntersecting ? entry.intersectionRatio : 0);
+                    });
+                    const active = Array.from(visibleSteps.entries())
+                        .filter(([, ratio]) => ratio > 0)
+                        .sort((a, b) => b[1] - a[1])[0];
+                    if (active) updateStory(active[0].dataset.networkStep);
+                }, { rootMargin: "-18% 0px -24% 0px", threshold: [0, 0.2, 0.4, 0.6, 0.8] });
+                steps.forEach(step => observer.observe(step));
+            } else {
+                status.textContent = "Your browser does not support scroll-driven updates; the full network remains visible.";
+            }
+        })();
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+    <script>
+        (() => {
+            const form = document.getElementById("work-style-form");
+            if (!form) return;
+
+            const results = document.getElementById("work-style-results");
+            const resultTitle = document.getElementById("work-style-result-title");
+            const resultSummary = document.getElementById("work-style-result-summary");
+            const scoreList = document.getElementById("work-style-score-list");
+            const chartStatus = document.getElementById("work-style-chart-status");
+            const traitNames = {
+                openness: "Openness",
+                conscientiousness: "Conscientiousness",
+                extraversion: "Extraversion",
+                agreeableness: "Agreeableness",
+                stability: "Emotional stability"
+            };
+            const titleByPair = {
+                "agreeableness|conscientiousness": "The Reliable Team-Builder",
+                "agreeableness|extraversion": "The Strategic Connector",
+                "agreeableness|openness": "The Thoughtful Explorer",
+                "agreeableness|stability": "The Grounded Peacemaker",
+                "conscientiousness|extraversion": "The Energetic Planner",
+                "conscientiousness|openness": "The Curious Architect",
+                "conscientiousness|stability": "The Steady Strategist",
+                "extraversion|openness": "The Bright-Spark Brainstormer",
+                "extraversion|stability": "The Unflappable Energiser",
+                "openness|stability": "The Calm Experimenter"
+            };
+            let radarChart;
+
+            form.querySelectorAll('input[type="range"]').forEach(input => {
+                const output = input.parentElement.querySelector("output");
+                input.addEventListener("input", () => {
+                    output.value = input.value;
+                    output.textContent = input.value;
+                });
+            });
+
+            form.addEventListener("submit", event => {
+                event.preventDefault();
+                const totals = Object.fromEntries(Object.keys(traitNames).map(trait => [trait, { total: 0, count: 0 }]));
+                form.querySelectorAll('input[type="range"]').forEach(input => {
+                    const result = totals[input.dataset.trait];
+                    result.total += Number(input.value);
+                    result.count += 1;
+                });
+
+                const scores = Object.fromEntries(Object.entries(totals).map(([trait, result]) => [
+                    trait,
+                    Math.round(((result.total / result.count) - 1) * 25)
+                ]));
+                const ranked = Object.keys(traitNames)
+                    .map((trait, index) => ({ trait, score: scores[trait], index }))
+                    .sort((a, b) => b.score - a.score || a.index - b.index);
+                const pair = [ranked[0].trait, ranked[1].trait].sort().join("|");
+                const title = ranked[0].score - ranked[ranked.length - 1].score < 10
+                    ? "The Adaptable All-Rounder"
+                    : titleByPair[pair];
+
+                resultTitle.textContent = title;
+                resultSummary.textContent =
+                    `Your strongest snapshots are ${traitNames[ranked[0].trait]} and ${traitNames[ranked[1].trait]}. Think of these as conversation starters, not a fixed label.`;
+                scoreList.replaceChildren();
+                Object.keys(traitNames).forEach(trait => {
+                    const row = document.createElement("div");
+                    row.className = "quiz-score-row";
+                    row.setAttribute("role", "listitem");
+                    const name = document.createElement("span");
+                    name.textContent = traitNames[trait];
+                    const track = document.createElement("span");
+                    track.className = "quiz-score-track";
+                    track.setAttribute("aria-hidden", "true");
+                    const fill = document.createElement("span");
+                    fill.className = "quiz-score-fill";
+                    fill.style.width = `${scores[trait]}%`;
+                    track.appendChild(fill);
+                    const value = document.createElement("span");
+                    value.className = "quiz-score-value";
+                    value.textContent = `${scores[trait]}`;
+                    row.append(name, track, value);
+                    scoreList.appendChild(row);
+                });
+
+                results.hidden = false;
+                if (typeof window.Chart === "function") {
+                    if (radarChart) radarChart.destroy();
+                    const chartTextColor = getComputedStyle(document.documentElement).getPropertyValue("--body-text").trim() || "#263447";
+                    const chartGridColor = document.documentElement.dataset.theme === "dark"
+                        ? "rgba(186, 198, 210, 0.25)"
+                        : "rgba(96, 109, 123, 0.25)";
+                    radarChart = new window.Chart(document.getElementById("work-style-chart"), {
+                        type: "radar",
+                        data: {
+                            labels: Object.values(traitNames),
+                            datasets: [{
+                                label: "Playful trait snapshot",
+                                data: Object.keys(traitNames).map(trait => scores[trait]),
+                                borderColor: "#4f6984",
+                                backgroundColor: "rgba(79, 105, 132, 0.18)",
+                                pointBackgroundColor: "#b66f5c",
+                                pointBorderColor: "#ffffff",
+                                pointRadius: 4,
+                                borderWidth: 2
+                            }]
+                        },
+                        options: {
+                            responsive: true,
+                            maintainAspectRatio: true,
+                            animation: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? false : { duration: 350 },
+                            scales: {
+                                r: {
+                                    min: 0,
+                                    max: 100,
+                                    ticks: { stepSize: 25, showLabelBackdrop: false, color: chartTextColor },
+                                    pointLabels: { color: chartTextColor, font: { size: 12 } },
+                                    grid: { color: chartGridColor },
+                                    angleLines: { color: chartGridColor }
+                                }
+                            },
+                            plugins: {
+                                legend: { display: false },
+                                tooltip: {
+                                    callbacks: {
+                                        label: context => `${context.label}: ${context.formattedValue}/100`
+                                    }
+                                }
+                            }
+                        }
+                    });
+                    chartStatus.textContent = "Scores are shown from 0 to 100 for display only.";
+                } else {
+                    chartStatus.textContent = "The radar chart library could not load; your scores are still listed here.";
+                }
+
+                results.scrollIntoView({
+                    behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+                    block: "start"
+                });
+            });
+        })();
+    </script>
+    <script>
+        (() => {
+            const inputs = Array.from(document.querySelectorAll("#attrition-explorer [data-feature]"));
+            if (!inputs.length) return;
+
+            const gauge = document.getElementById("attrition-gauge");
+            const gaugeArc = document.getElementById("attrition-gauge-value");
+            const probabilityLabel = document.getElementById("attrition-probability");
+            const liveStatus = document.getElementById("attrition-live-status");
+            const factorList = document.getElementById("attrition-factor-list");
+            const chartCanvas = document.getElementById("attrition-contributions-chart");
+            const arcLength = 251.33;
+            let model;
+            let contributionChart;
+
+            function updateSliderLabel(input) {
+                const output = document.getElementById(`${input.id}-output`);
+                const value = Number(input.value);
+                if (input.dataset.feature === "workload_hours") output.textContent = `${value} hours`;
+                else if (input.dataset.feature === "tenure_years") output.textContent = `${value} ${value === 1 ? "year" : "years"}`;
+                else if (input.dataset.feature === "pay_vs_market") {
+                    const position = value === 100 ? "at market" : value < 100 ? "below market" : "above market";
+                    output.textContent = `${value}% (${position})`;
+                } else output.textContent = `${value} / 5`;
+            }
+
+            function updateChart(factors) {
+                factorList.replaceChildren();
+                factors.forEach(factor => {
+                    const item = document.createElement("li");
+                    const name = document.createElement("span");
+                    name.textContent = factor.label;
+                    const value = document.createElement("output");
+                    value.textContent = `${factor.contribution >= 0 ? "+" : ""}${factor.contribution.toFixed(3)}`;
+                    item.append(name, value);
+                    factorList.appendChild(item);
+                });
+
+                if (typeof window.Chart !== "function") return false;
+                const labels = factors.map(factor => factor.label);
+                const values = factors.map(factor => factor.contribution);
+                const colors = values.map(value => value >= 0 ? "#b66f5c" : "#4f6984");
+                if (!contributionChart) {
+                    const textColor = getComputedStyle(document.documentElement).getPropertyValue("--body-text").trim() || "#263447";
+                    const gridColor = document.documentElement.dataset.theme === "dark"
+                        ? "rgba(186, 198, 210, 0.2)"
+                        : "rgba(96, 109, 123, 0.2)";
+                    contributionChart = new window.Chart(chartCanvas, {
+                        type: "bar",
+                        data: {
+                            labels,
+                            datasets: [{
+                                label: "Log-odds contribution",
+                                data: values,
+                                backgroundColor: colors,
+                                borderRadius: 4,
+                                barThickness: 18
+                            }]
+                        },
+                        options: {
+                            indexAxis: "y",
+                            responsive: true,
+                            maintainAspectRatio: false,
+                            animation: false,
+                            scales: {
+                                x: {
+                                    title: { display: true, text: "Log-odds contribution", color: textColor },
+                                    ticks: { color: textColor },
+                                    grid: { color: gridColor }
+                                },
+                                y: {
+                                    ticks: { color: textColor },
+                                    grid: { display: false }
+                                }
+                            },
+                            plugins: {
+                                legend: { display: false },
+                                tooltip: {
+                                    callbacks: {
+                                        label: context => `${context.raw >= 0 ? "+" : ""}${Number(context.raw).toFixed(3)} log-odds`
+                                    }
+                                }
+                            }
+                        }
+                    });
+                } else {
+                    contributionChart.data.labels = labels;
+                    contributionChart.data.datasets[0].data = values;
+                    contributionChart.data.datasets[0].backgroundColor = colors;
+                    contributionChart.update("none");
+                }
+                return true;
+            }
+
+            function updatePrediction() {
+                if (!model) return;
+                const values = Object.fromEntries(inputs.map(input => [input.dataset.feature, Number(input.value)]));
+                const factors = model.features.map(feature => ({
+                    label: feature.label,
+                    contribution: feature.coefficient * ((values[feature.key] - feature.mean) / feature.scale)
+                })).sort((a, b) => Math.abs(b.contribution) - Math.abs(a.contribution));
+                const logit = model.intercept + factors.reduce((sum, factor) => sum + factor.contribution, 0);
+                const probability = logit >= 0
+                    ? 1 / (1 + Math.exp(-logit))
+                    : Math.exp(logit) / (1 + Math.exp(logit));
+                const percent = Math.round(probability * 100);
+                probabilityLabel.textContent = `${percent}%`;
+                gaugeArc.style.strokeDashoffset = String(arcLength * (1 - probability));
+                gauge.setAttribute("aria-label", `Synthetic model probability: ${percent} percent. Illustrative only.`);
+                const chartAvailable = updateChart(factors);
+                liveStatus.textContent = `Illustrative synthetic-model output: ${percent}%. Slider values stay in this page; no employee data is sent.`;
+                if (!chartAvailable) liveStatus.textContent += " The bar chart library did not load; factor values are listed below.";
+            }
+
+            inputs.forEach(input => {
+                updateSliderLabel(input);
+                input.addEventListener("input", () => {
+                    updateSliderLabel(input);
+                    updatePrediction();
+                });
+            });
+
+            fetch("./projects/attrition/coefficients.json")
+                .then(response => {
+                    if (!response.ok) throw new Error(`Coefficient file request failed (${response.status}).`);
+                    return response.json();
+                })
+                .then(loadedModel => {
+                    const featureKeys = inputs.map(input => input.dataset.feature).sort();
+                    const modelKeys = Array.isArray(loadedModel.features)
+                        ? loadedModel.features.map(feature => feature.key).sort()
+                        : [];
+                    if (
+                        loadedModel.synthetic_only !== true ||
+                        !Number.isFinite(loadedModel.intercept) ||
+                        featureKeys.length !== modelKeys.length ||
+                        featureKeys.some((key, index) => key !== modelKeys[index]) ||
+                        loadedModel.features.some(feature => (
+                            !Number.isFinite(feature.mean) ||
+                            !Number.isFinite(feature.scale) ||
+                            feature.scale <= 0 ||
+                            !Number.isFinite(feature.coefficient) ||
+                            typeof feature.label !== "string"
+                        ))
+                    ) {
+                        throw new Error("Coefficient file has an invalid or unexpected model format.");
+                    }
+                    model = loadedModel;
+                    updatePrediction();
+                })
+                .catch(error => {
+                    liveStatus.textContent = `The synthetic model could not be loaded. ${error.message}`;
+                    console.error("Attrition explorer model load failed:", error);
+                });
+        })();
+    </script>
+    <script>
+        (() => {
+            const body = document.body;
+            const main = document.getElementById("main-content");
+            const panelTopbar = document.getElementById("panel-topbar");
+            const panelNavigation = document.getElementById("panel-navigation");
+            const backButton = document.getElementById("back-to-overview");
+            const skipLink = document.querySelector(".skip-link");
+            const activePanelLabel = document.getElementById("active-panel-label");
+            const previousButton = document.getElementById("panel-previous");
+            const nextButton = document.getElementById("panel-next");
+            const tiles = Array.from(document.querySelectorAll("[data-dashboard-tile]"));
+            const navLinks = Array.from(document.querySelectorAll(".nav-links a[href^='#'], .logo[href^='#']"));
+            const panelOrder = ["about", "education", "experience", "projects", "research", "certifications", "contact"];
+            const sectionNames = {
+                about: "About",
+                education: "Education",
+                experience: "Experience",
+                projects: "Projects",
+                research: "Research",
+                certifications: "Certifications",
+                contact: "Contact"
+            };
+            const projectAliases = new Set(["work-style-quiz", "attrition-explorer", "network-story"]);
+            const projectSectionIds = new Set(["projects", "work-style-quiz", "attrition-explorer"]);
+            const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+            let activePanel = "home";
+            let activeTargetId = "home";
+            let returnTile;
+            let lastHash = location.hash;
+
+            function resolveHash(hash) {
+                const id = hash ? hash.replace(/^#/, "") : "home";
+                if (id === "home") return { panel: "home", targetId: "home", navTarget: "home" };
+                if (panelOrder.includes(id)) return { panel: id, targetId: id, navTarget: id };
+                if (projectAliases.has(id)) return { panel: "projects", targetId: id, navTarget: id };
+                return null;
+            }
+
+            function tileForPanel(panel) {
+                return document.getElementById(`tile-${panel}`) || tiles[0];
+            }
+
+            function visualForRoute(route) {
+                if (route.panel === "home") return tileForPanel(activePanel === "home" ? "about" : activePanel);
+                return document.getElementById(route.targetId) || document.getElementById(route.panel);
+            }
+
+            function focusRoute(route, focusHome) {
+                window.requestAnimationFrame(() => {
+                    if (route.panel === "home") {
+                        const destination = focusHome || returnTile;
+                        if (destination) destination.focus();
+                        return;
+                    }
+
+                    const target = document.getElementById(route.targetId) || document.getElementById(route.panel);
+                    if (!target) return;
+                    const heading = target.matches("h1, h2, h3")
+                        ? target
+                        : target.querySelector("h1, h2, h3");
+                    if (heading) {
+                        heading.setAttribute("tabindex", "-1");
+                        heading.scrollIntoView({ block: "start", behavior: reducedMotion ? "auto" : "smooth" });
+                        heading.focus({ preventScroll: true });
+                    }
+                });
+            }
+
+            function updateSectionControls(route) {
+                const index = panelOrder.indexOf(route.panel);
+                const previous = index > 0 ? panelOrder[index - 1] : null;
+                const next = index >= 0 && index < panelOrder.length - 1 ? panelOrder[index + 1] : null;
+                previousButton.disabled = !previous;
+                nextButton.disabled = !next;
+                previousButton.textContent = previous ? `← ${sectionNames[previous]}` : "← First section";
+                nextButton.textContent = next ? `${sectionNames[next]} →` : "Last section →";
+                previousButton.setAttribute("aria-label", previous ? `Previous section: ${sectionNames[previous]}` : "No previous section");
+                nextButton.setAttribute("aria-label", next ? `Next section: ${sectionNames[next]}` : "No next section");
+            }
+
+            function applyRoute(route, options) {
+                const isHome = route.panel === "home";
+                activePanel = route.panel;
+                activeTargetId = route.targetId;
+                body.classList.add("dashboard-mode");
+                body.classList.toggle("dashboard-home", isHome);
+                panelTopbar.hidden = isHome;
+                panelNavigation.hidden = isHome;
+                if (skipLink) skipLink.href = isHome ? "#dashboard-overview" : "#main-content";
+
+                Array.from(main.children).forEach(section => {
+                    if (section.tagName !== "SECTION") return;
+                    const visible = isHome
+                        ? false
+                        : route.panel === "projects"
+                            ? projectSectionIds.has(section.id)
+                            : section.id === route.panel;
+                    section.classList.toggle("panel-visible", visible);
+                });
+
+                tiles.forEach(tile => {
+                    const isCurrent = !isHome && tile.dataset.dashboardTile === route.panel;
+                    tile.setAttribute("aria-expanded", String(isCurrent));
+                    if (isCurrent) tile.setAttribute("aria-current", "page");
+                    else tile.removeAttribute("aria-current");
+                });
+
+                const activeNavigationTarget = route.navTarget === "network-story"
+                    ? "projects"
+                    : route.navTarget;
+                navLinks.forEach(link => {
+                    const target = link.getAttribute("href").slice(1);
+                    const isCurrent = isHome
+                        ? target === "home"
+                        : target === activeNavigationTarget;
+                    if (isCurrent) link.setAttribute("aria-current", "page");
+                    else link.removeAttribute("aria-current");
+                });
+
+                if (!isHome) {
+                    activePanelLabel.textContent = route.navTarget !== route.panel
+                        ? `${sectionNames.projects} · ${route.navTarget === "work-style-quiz" ? "Work style quiz" : route.navTarget === "attrition-explorer" ? "Attrition explorer" : "Network story"}`
+                        : sectionNames[route.panel];
+                    updateSectionControls(route);
+                }
+
+                if (options && options.focus) focusRoute(route, options.focusHome);
+            }
+
+            function transitionTo(route, options) {
+                const source = options && options.sourceElement
+                    ? options.sourceElement
+                    : activePanel === "home" && route.panel !== "home"
+                        ? tileForPanel(route.panel)
+                        : visualForRoute({ panel: activePanel, targetId: activeTargetId });
+                const target = visualForRoute(route);
+                const canTransition = !reducedMotion &&
+                    typeof document.startViewTransition === "function" &&
+                    source && target && source !== target;
+
+                if (!canTransition) {
+                    applyRoute(route, options);
+                    return;
+                }
+
+                source.style.viewTransitionName = "dashboard-panel";
+                target.style.viewTransitionName = "dashboard-panel";
+                let transition;
+                try {
+                    transition = document.startViewTransition(() => applyRoute(route, options));
+                } catch (error) {
+                    source.style.viewTransitionName = "";
+                    target.style.viewTransitionName = "";
+                    console.error("Dashboard transition could not start; opening the panel without animation.", error);
+                    applyRoute(route, options);
+                    return;
+                }
+                transition.finished.then(() => {
+                    source.style.viewTransitionName = "";
+                    target.style.viewTransitionName = "";
+                }, () => {
+                    source.style.viewTransitionName = "";
+                    target.style.viewTransitionName = "";
+                });
+            }
+
+            function navigateTo(hash, options) {
+                const route = resolveHash(hash);
+                if (!route) return false;
+                const normalizedHash = hash || "#home";
+                const opts = options || {};
+
+                if (route.panel !== "home") {
+                    returnTile = opts.sourceTile || tileForPanel(route.panel);
+                }
+                if (location.hash !== normalizedHash) {
+                    history.pushState({ dashboard: true }, "", normalizedHash);
+                }
+                lastHash = location.hash;
+                transitionTo(route, {
+                    focus: opts.focus !== false,
+                    focusHome: opts.focusHome,
+                    sourceElement: opts.sourceTile || null
+                });
+                return true;
+            }
+
+            document.addEventListener("click", event => {
+                const link = event.target.closest("a[href^='#']");
+                if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+                const hash = link.getAttribute("href");
+                if (!resolveHash(hash)) return;
+                event.preventDefault();
+                const sourceTile = link.matches("[data-dashboard-tile]") ? link : null;
+                navigateTo(hash, { sourceTile, focus: true });
+            });
+
+            backButton.addEventListener("click", () => {
+                navigateTo("#home", { focus: true });
+            });
+
+            previousButton.addEventListener("click", () => {
+                const index = panelOrder.indexOf(activePanel);
+                if (index > 0) navigateTo(`#${panelOrder[index - 1]}`, { focus: true });
+            });
+
+            nextButton.addEventListener("click", () => {
+                const index = panelOrder.indexOf(activePanel);
+                if (index >= 0 && index < panelOrder.length - 1) {
+                    navigateTo(`#${panelOrder[index + 1]}`, { focus: true });
+                }
+            });
+
+            document.addEventListener("keydown", event => {
+                if (event.key === "Escape" && activePanel !== "home") {
+                    event.preventDefault();
+                    navigateTo("#home", { focus: true });
+                }
+            });
+
+            function syncWithLocation() {
+                const hash = location.hash || "#home";
+                if (hash === lastHash) return;
+                lastHash = hash;
+                const route = resolveHash(hash) || resolveHash("#home");
+                if (route.panel === "home") {
+                    transitionTo(route, { focus: true, focusHome: returnTile });
+                } else {
+                    returnTile = tileForPanel(route.panel);
+                    transitionTo(route, { focus: true });
+                }
+            }
+
+            window.addEventListener("popstate", syncWithLocation);
+            window.addEventListener("hashchange", syncWithLocation);
+
+            const initialHash = location.hash || "#home";
+            if (!location.hash) {
+                history.replaceState(history.state, "", "#home");
+            }
+            lastHash = location.hash;
+            const initialRoute = resolveHash(initialHash) || resolveHash("#home");
+            if (initialRoute.panel !== "home") returnTile = tileForPanel(initialRoute.panel);
+            applyRoute(initialRoute, { focus: Boolean(location.hash && initialRoute.panel !== "home") });
+        })();
+    </script>
+    <script>
+        (() => {
+            const repoCount = document.getElementById("github-repo-count");
+            const languageBreakdown = document.getElementById("github-language-breakdown");
+            const languageLegend = document.getElementById("github-language-legend");
+            const commitTotal = document.getElementById("github-commit-total");
+            const sparkline = document.querySelector("#github-commit-sparkline polyline");
+            const sparklineSvg = document.getElementById("github-commit-sparkline");
+            const latestProject = document.getElementById("github-latest-project");
+            const languageColors = ["#4c78a8", "#f58518", "#54a24b", "#e45756", "#72b7b2", "#b279a2", "#ff9da6", "#9d755d"];
+
+            function showUnavailable(message) {
+                repoCount.textContent = "Public repos: unavailable";
+                languageBreakdown.replaceChildren(Object.assign(document.createElement("span"), {
+                    className: "live-stat-empty",
+                    textContent: "Language data unavailable"
+                }));
+                languageBreakdown.setAttribute("aria-label", "Language breakdown unavailable");
+                languageLegend.replaceChildren(Object.assign(document.createElement("li"), {
+                    textContent: "Language data unavailable"
+                }));
+                commitTotal.textContent = "—";
+                sparkline.setAttribute("points", "");
+                sparklineSvg.setAttribute("aria-label", "Commit activity unavailable");
+                latestProject.textContent = message || "Latest project: No public project data yet.";
+            }
+
+            function renderStats(stats) {
+                if (!stats || typeof stats !== "object") {
+                    showUnavailable("Latest project: No public project data yet.");
+                    return;
+                }
+
+                const count = Number.isFinite(stats.public_repos) ? stats.public_repos : null;
+                repoCount.textContent = count === null ? "Public repos: unavailable" : `Public repos: ${count}`;
+
+                const languages = Array.isArray(stats.languages)
+                    ? stats.languages.filter(item => item && typeof item.name === "string" && Number.isFinite(item.bytes) && item.bytes > 0)
+                    : [];
+                const totalBytes = languages.reduce((sum, item) => sum + item.bytes, 0);
+                languageBreakdown.replaceChildren();
+                languageLegend.replaceChildren();
+                if (!totalBytes) {
+                    languageBreakdown.append(Object.assign(document.createElement("span"), {
+                        className: "live-stat-empty",
+                        textContent: "No language data available"
+                    }));
+                    languageBreakdown.setAttribute("aria-label", "No language data available");
+                    languageLegend.append(Object.assign(document.createElement("li"), {
+                        textContent: "No language data available"
+                    }));
+                } else {
+                    const shownLanguages = languages.slice(0, 6);
+                    const otherBytes = languages.slice(6).reduce((sum, item) => sum + item.bytes, 0);
+                    if (otherBytes) shownLanguages.push({ name: "Other", bytes: otherBytes });
+
+                    shownLanguages.forEach((language, index) => {
+                        const color = languageColors[index % languageColors.length];
+                        const segment = document.createElement("span");
+                        segment.style.width = `${(language.bytes / totalBytes) * 100}%`;
+                        segment.style.backgroundColor = color;
+                        segment.setAttribute("aria-hidden", "true");
+                        languageBreakdown.append(segment);
+
+                        const item = document.createElement("li");
+                        item.style.setProperty("--language-color", color);
+                        item.textContent = `${language.name} ${Math.round((language.bytes / totalBytes) * 100)}%`;
+                        languageLegend.append(item);
+                    });
+                    languageBreakdown.setAttribute("aria-label", shownLanguages
+                        .map(language => `${language.name}: ${Math.round((language.bytes / totalBytes) * 100)} percent`)
+                        .join(", "));
+                }
+
+                const dailyCommits = Array.isArray(stats.daily_commits)
+                    ? stats.daily_commits.map(day => Number.isFinite(day && day.count) ? day.count : 0)
+                    : [];
+                const commits = Number.isFinite(stats.commits_30d)
+                    ? stats.commits_30d
+                    : dailyCommits.reduce((sum, value) => sum + value, 0);
+                commitTotal.textContent = String(commits);
+                if (dailyCommits.length > 1) {
+                    const maximum = Math.max(...dailyCommits, 1);
+                    const points = dailyCommits.map((value, index) => {
+                        const x = 2 + (index / (dailyCommits.length - 1)) * 216;
+                        const y = 48 - (value / maximum) * 42;
+                        return `${x},${y}`;
+                    });
+                    sparkline.setAttribute("points", points.join(" "));
+                    sparklineSvg.setAttribute("aria-label", `${commits} commits in the last 30 days`);
+                } else {
+                    sparkline.setAttribute("points", "");
+                    sparklineSvg.setAttribute("aria-label", `${commits} commits in the last 30 days; daily history unavailable`);
+                }
+
+                const project = stats.latest_project;
+                latestProject.replaceChildren(document.createTextNode("Latest project: "));
+                if (project && typeof project.name === "string") {
+                    if (typeof project.url === "string" && project.url.startsWith("https://github.com/")) {
+                        const link = document.createElement("a");
+                        link.href = project.url;
+                        link.target = "_blank";
+                        link.rel = "noopener noreferrer";
+                        link.textContent = project.name;
+                        latestProject.append(link);
+                    } else {
+                        latestProject.append(document.createTextNode(project.name));
+                    }
+                    latestProject.append(document.createTextNode(
+                        ` updated ${Number.isFinite(project.days_ago) ? project.days_ago : "an unknown number of"} days ago`
+                    ));
+                } else {
+                    latestProject.append(document.createTextNode("No public project data yet."));
+                }
+            }
+
+            fetch("./data/stats.json", { cache: "no-store" })
+                .then(response => {
+                    if (!response.ok) throw new Error(`Stats request failed with HTTP ${response.status}`);
+                    return response.json();
+                })
+                .then(renderStats)
+                .catch(error => {
+                    console.warn("Live GitHub stats are unavailable.", error);
+                    showUnavailable("Latest project: Stats are temporarily unavailable.");
+                });
+        })();
+    </script>
+    <script>
+        (() => {
+            const grid = document.querySelector(".dashboard-tile-grid");
+            if (!grid) return;
+
+            const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+            const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
+            const previews = Array.from(grid.querySelectorAll(".dashboard-tile-preview"));
+
+            function animateCount(counter) {
+                const target = Number(counter.dataset.countUp);
+                if (!Number.isFinite(target) || target < 0) return;
+
+                const suffix = counter.dataset.countSuffix || "";
+                const startTime = performance.now();
+                const duration = 650;
+                counter.textContent = `0${suffix}`;
+
+                function updateCount(now) {
+                    const progress = Math.min((now - startTime) / duration, 1);
+                    const eased = 1 - Math.pow(1 - progress, 3);
+                    counter.textContent = `${Math.round(target * eased)}${suffix}`;
+                    if (progress < 1) requestAnimationFrame(updateCount);
+                }
+
+                requestAnimationFrame(updateCount);
+            }
+
+            if (!reducedMotion.matches && "IntersectionObserver" in window) {
+                document.body.classList.add("dashboard-previews-ready");
+                const previewObserver = new IntersectionObserver(entries => {
+                    entries.forEach(entry => {
+                        if (!entry.isIntersecting) return;
+                        entry.target.classList.add("is-preview-visible");
+                        entry.target.querySelectorAll("[data-count-up]").forEach(animateCount);
+                        previewObserver.unobserve(entry.target);
+                    });
+                }, { threshold: 0.35 });
+                previews.forEach(preview => previewObserver.observe(preview));
+            }
+
+            if (!finePointer.matches) return;
+
+            let activeTile = null;
+            let pendingPointer = null;
+            let frame = 0;
+
+            function resetTile(tile) {
+                if (!tile) return;
+                tile.classList.remove("is-pointer-active");
+                tile.style.setProperty("--tile-rotate-x", "0deg");
+                tile.style.setProperty("--tile-rotate-y", "0deg");
+            }
+
+            function clearPointerState() {
+                if (frame) cancelAnimationFrame(frame);
+                frame = 0;
+                pendingPointer = null;
+                grid.classList.remove("has-spotlight");
+                if (activeTile) resetTile(activeTile);
+                activeTile = null;
+            }
+
+            function applyPointerState() {
+                frame = 0;
+                if (!pendingPointer) return;
+                const point = pendingPointer;
+                pendingPointer = null;
+
+                if (reducedMotion.matches) {
+                    clearPointerState();
+                    return;
+                }
+
+                const gridRect = grid.getBoundingClientRect();
+                grid.style.setProperty("--spotlight-x", `${point.x - gridRect.left}px`);
+                grid.style.setProperty("--spotlight-y", `${point.y - gridRect.top}px`);
+                grid.classList.add("has-spotlight");
+
+                if (activeTile !== point.tile) {
+                    resetTile(activeTile);
+                    activeTile = point.tile;
+                }
+
+                if (!activeTile) return;
+                const tileRect = activeTile.getBoundingClientRect();
+                if (!tileRect.width || !tileRect.height) return;
+                const x = Math.max(0, Math.min(1, (point.x - tileRect.left) / tileRect.width));
+                const y = Math.max(0, Math.min(1, (point.y - tileRect.top) / tileRect.height));
+                activeTile.style.setProperty("--tile-rotate-x", `${(0.5 - y) * 8}deg`);
+                activeTile.style.setProperty("--tile-rotate-y", `${(x - 0.5) * 8}deg`);
+                activeTile.classList.add("is-pointer-active");
+            }
+
+            grid.addEventListener("pointermove", event => {
+                if (event.pointerType === "touch" || !finePointer.matches || reducedMotion.matches) {
+                    clearPointerState();
+                    return;
+                }
+                const tile = event.target.closest(".dashboard-tile");
+                pendingPointer = {
+                    x: event.clientX,
+                    y: event.clientY,
+                    tile: tile && grid.contains(tile) ? tile : null
+                };
+                if (!frame) frame = requestAnimationFrame(applyPointerState);
+            }, { passive: true });
+
+            grid.addEventListener("pointerleave", clearPointerState, { passive: true });
+        })();
+    </script>
+    <script>
+        (() => {
+            const trigger = document.getElementById("command-palette-trigger");
+            const backdrop = document.getElementById("command-palette-backdrop");
+            const dialog = document.getElementById("command-palette-dialog");
+            const closeButton = document.getElementById("command-palette-close");
+            const input = document.getElementById("command-palette-input");
+            const resultsList = document.getElementById("command-palette-results");
+            const status = document.getElementById("command-palette-status");
+            const main = document.getElementById("main-content");
+            const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+            let searchIndex = [];
+            let visibleResults = [];
+            let activeIndex = -1;
+            let returnFocus = null;
+
+            function textOf(element) {
+                return element ? element.textContent.replace(/\s+/g, " ").trim() : "";
+            }
+
+            function normalize(value) {
+                return String(value || "")
+                    .normalize("NFKD")
+                    .replace(/[\u0300-\u036f]/g, "")
+                    .toLowerCase()
+                    .replace(/[^a-z0-9]+/g, " ")
+                    .trim();
+            }
+
+            function addIndexEntry(entries, seen, entry) {
+                const title = (entry.title || "").replace(/\s+/g, " ").trim();
+                if (!title) return;
+                const key = `${entry.category}|${entry.targetId || ""}|${title.toLowerCase()}`;
+                if (seen.has(key)) return;
+                seen.add(key);
+                entries.push({
+                    ...entry,
+                    title,
+                    searchText: [title, entry.sectionTitle, entry.keywords, entry.category].filter(Boolean).join(" ")
+                });
+            }
+
+            function buildSearchIndex() {
+                const entries = [];
+                const seen = new Set();
+                const routeTargets = new Set(["network-story"]);
+                Array.from(main.children).forEach(section => {
+                    if (section.tagName !== "SECTION" || !section.id) return;
+                    routeTargets.add(section.id);
+                });
+
+                Array.from(main.children).forEach(section => {
+                    if (section.tagName !== "SECTION" || !section.id) return;
+                    const sectionHeading = section.querySelector("h1, h2");
+                    const sectionTitle = textOf(sectionHeading) || section.id;
+                    addIndexEntry(entries, seen, {
+                        category: "Section",
+                        title: sectionTitle,
+                        targetId: section.id,
+                        focusElement: sectionHeading,
+                        sectionTitle
+                    });
+
+                    section.querySelectorAll("h2, h3, h4").forEach(heading => {
+                        if (heading === sectionHeading) return;
+                        const owner = heading.closest("[data-palette-kind]");
+                        const targetOwner = heading.closest("[data-palette-target]");
+                        let routeElement = heading;
+                        let targetId = section.id;
+                        while (routeElement && routeElement !== section) {
+                            if (routeTargets.has(routeElement.id)) {
+                                targetId = routeElement.id;
+                                break;
+                            }
+                            routeElement = routeElement.parentElement;
+                        }
+                        if (targetOwner && targetOwner.dataset.paletteTarget) {
+                            targetId = targetOwner.dataset.paletteTarget;
+                        }
+                        addIndexEntry(entries, seen, {
+                            category: owner ? owner.dataset.paletteKind : section.id === "projects" ? "Project" : "Topic",
+                            title: textOf(heading),
+                            targetId,
+                            focusElement: heading,
+                            sectionTitle,
+                            keywords: owner && owner.dataset.paletteKeywords
+                        });
+                    });
+
+                    section.querySelectorAll("[data-palette-skills]").forEach(skillGroup => {
+                        Array.from(skillGroup.children).forEach(skill => {
+                            addIndexEntry(entries, seen, {
+                                category: "Skill",
+                                title: skill.dataset.paletteLabel || textOf(skill),
+                                targetId: skillGroup.dataset.paletteSkills || section.id,
+                                focusElement: sectionHeading,
+                                sectionTitle,
+                                keywords: [skill.dataset.paletteKeywords, skillGroup.dataset.paletteKeywords].filter(Boolean).join(" ")
+                            });
+                        });
+                    });
+                });
+
+                document.querySelectorAll("[data-palette-action]").forEach(element => {
+                    addIndexEntry(entries, seen, {
+                        category: "Action",
+                        title: element.dataset.paletteLabel || element.getAttribute("aria-label") || textOf(element),
+                        keywords: [
+                            element.dataset.paletteKeywords,
+                            element.getAttribute("aria-label"),
+                            element.getAttribute("href")
+                        ].filter(Boolean).join(" "),
+                        action: element.dataset.paletteAction,
+                        element
+                    });
+                });
+                return entries;
+            }
+
+            function editDistance(left, right) {
+                let previous = Array.from({ length: right.length + 1 }, (_, index) => index);
+                for (let row = 1; row <= left.length; row++) {
+                    const current = [row];
+                    for (let column = 1; column <= right.length; column++) {
+                        current[column] = Math.min(
+                            current[column - 1] + 1,
+                            previous[column] + 1,
+                            previous[column - 1] + (left[row - 1] === right[column - 1] ? 0 : 1)
+                        );
+                    }
+                    previous = current;
+                }
+                return previous[right.length];
+            }
+
+            function scoreToken(queryToken, candidateToken) {
+                if (candidateToken === queryToken) return 100;
+                if (candidateToken.startsWith(queryToken)) return 86 - (candidateToken.length - queryToken.length) * 0.4;
+                const includesAt = candidateToken.indexOf(queryToken);
+                if (includesAt >= 0) return 74 - includesAt;
+
+                const maxDistance = queryToken.length >= 7 ? 2 : 1;
+                const distance = editDistance(queryToken, candidateToken);
+                if (distance <= maxDistance) return 62 - distance * 12 - Math.abs(candidateToken.length - queryToken.length);
+
+                let cursor = 0;
+                let gaps = 0;
+                for (const character of queryToken) {
+                    const next = candidateToken.indexOf(character, cursor);
+                    if (next < 0) return -1;
+                    gaps += next - cursor;
+                    cursor = next + 1;
+                }
+                return 42 - gaps * 3 - Math.max(0, candidateToken.length - queryToken.length) * 0.25;
+            }
+
+            function scoreEntry(queryWords, entry) {
+                const candidateWords = normalize(entry.searchText).split(" ").filter(Boolean);
+                let score = 0;
+                for (const queryWord of queryWords) {
+                    const best = candidateWords.reduce((highest, candidate) => Math.max(highest, scoreToken(queryWord, candidate)), -1);
+                    if (best < 0) return -1;
+                    score += best;
+                }
+                const title = normalize(entry.title);
+                if (title.startsWith(queryWords.join(" "))) score += 12;
+                return score;
+            }
+
+            function setActiveResult(index) {
+                if (!visibleResults.length) {
+                    activeIndex = -1;
+                    input.removeAttribute("aria-activedescendant");
+                    return;
+                }
+                activeIndex = (index + visibleResults.length) % visibleResults.length;
+                const options = resultsList.querySelectorAll('[role="option"]');
+                options.forEach((option, optionIndex) => {
+                    const selected = optionIndex === activeIndex;
+                    option.setAttribute("aria-selected", String(selected));
+                    if (selected) {
+                        input.setAttribute("aria-activedescendant", option.id);
+                        option.scrollIntoView({ block: "nearest" });
+                    }
+                });
+            }
+
+            function renderResults(query) {
+                const queryWords = normalize(query).split(" ").filter(Boolean);
+                visibleResults = searchIndex
+                    .map((entry, order) => ({
+                        entry,
+                        order,
+                        score: queryWords.length ? scoreEntry(queryWords, entry) : 0
+                    }))
+                    .filter(result => result.score >= 0)
+                    .sort((left, right) => right.score - left.score || left.order - right.order)
+                    .slice(0, 12)
+                    .map(result => result.entry);
+
+                resultsList.replaceChildren();
+                visibleResults.forEach((entry, index) => {
+                    const option = document.createElement("li");
+                    option.id = `command-result-${index}`;
+                    option.dataset.resultIndex = String(index);
+                    option.setAttribute("role", "option");
+                    option.setAttribute("aria-selected", "false");
+
+                    const title = document.createElement("span");
+                    title.className = "command-result-title";
+                    title.textContent = entry.title;
+                    const category = document.createElement("span");
+                    category.className = "command-result-category";
+                    category.textContent = entry.category;
+                    option.append(title, category);
+                    resultsList.append(option);
+                });
+
+                status.textContent = visibleResults.length
+                    ? `${visibleResults.length} ${visibleResults.length === 1 ? "result" : "results"}`
+                    : "No matches. Try a section, project, skill or action.";
+                setActiveResult(0);
+            }
+
+            function openPalette() {
+                if (!backdrop.hidden) return;
+                returnFocus = document.activeElement;
+                searchIndex = buildSearchIndex();
+                input.value = "";
+                renderResults("");
+                backdrop.hidden = false;
+                document.body.classList.add("command-palette-open");
+                trigger.setAttribute("aria-expanded", "true");
+                input.setAttribute("aria-expanded", "true");
+                requestAnimationFrame(() => {
+                    if (!backdrop.hidden) input.focus();
+                });
+            }
+
+            function closePalette(restoreFocus) {
+                if (backdrop.hidden) return;
+                backdrop.hidden = true;
+                document.body.classList.remove("command-palette-open");
+                trigger.setAttribute("aria-expanded", "false");
+                input.setAttribute("aria-expanded", "false");
+                input.removeAttribute("aria-activedescendant");
+                if (restoreFocus !== false && returnFocus && returnFocus.isConnected) returnFocus.focus();
+            }
+
+            function focusResultHeading(entry) {
+                const target = entry.focusElement;
+                if (!target || !target.isConnected) return;
+                target.setAttribute("tabindex", "-1");
+                target.scrollIntoView({ block: "start", behavior: reducedMotion.matches ? "auto" : "smooth" });
+                target.focus({ preventScroll: true });
+            }
+
+            function activateResult(entry) {
+                if (!entry) return;
+                if (entry.category === "Action") {
+                    closePalette(true);
+                    entry.element.click();
+                    return;
+                }
+
+                const targetHash = `#${entry.targetId}`;
+                const currentHash = location.hash || "#home";
+                closePalette(false);
+                if (targetHash === currentHash) {
+                    focusResultHeading(entry);
+                } else {
+                    location.hash = targetHash;
+                }
+            }
+
+            function trapTab(event) {
+                const focusable = Array.from(dialog.querySelectorAll("input:not([disabled]), button:not([disabled]), a[href], [tabindex]:not([tabindex='-1'])"))
+                    .filter(element => !element.hasAttribute("hidden") && element.getAttribute("aria-hidden") !== "true");
+                if (!focusable.length) {
+                    event.preventDefault();
+                    dialog.focus();
+                    return;
+                }
+                const first = focusable[0];
+                const last = focusable[focusable.length - 1];
+                if (event.shiftKey && (document.activeElement === first || !dialog.contains(document.activeElement))) {
+                    event.preventDefault();
+                    last.focus();
+                } else if (!event.shiftKey && (document.activeElement === last || !dialog.contains(document.activeElement))) {
+                    event.preventDefault();
+                    first.focus();
+                }
+            }
+
+            trigger.addEventListener("click", openPalette);
+            closeButton.addEventListener("click", () => closePalette(true));
+            backdrop.addEventListener("click", event => {
+                if (event.target === backdrop) closePalette(true);
+            });
+            input.addEventListener("input", () => renderResults(input.value));
+            resultsList.addEventListener("click", event => {
+                const option = event.target.closest('[role="option"]');
+                if (option) activateResult(visibleResults[Number(option.dataset.resultIndex)]);
+            });
+
+            document.addEventListener("keydown", event => {
+                if (backdrop.hidden && (event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
+                    event.preventDefault();
+                    openPalette();
+                    return;
+                }
+                if (backdrop.hidden) return;
+
+                if (event.key === "Escape") {
+                    event.preventDefault();
+                    event.stopImmediatePropagation();
+                    closePalette(true);
+                    return;
+                }
+                if (event.key === "Tab") {
+                    trapTab(event);
+                    return;
+                }
+                if (document.activeElement !== input) return;
+                if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+                    event.preventDefault();
+                    setActiveResult(activeIndex + (event.key === "ArrowDown" ? 1 : -1));
+                } else if (event.key === "Enter" && activeIndex >= 0) {
+                    event.preventDefault();
+                    activateResult(visibleResults[activeIndex]);
+                }
+            }, true);
+        })();
+    </script>
+    <script>
+        (() => {
+            const trigger = document.getElementById("dashboard-tour-trigger");
+            const overlay = document.getElementById("dashboard-tour-overlay");
+            const spotlight = document.getElementById("dashboard-tour-spotlight");
+            const dialog = document.getElementById("dashboard-tour-dialog");
+            const stepCount = document.getElementById("dashboard-tour-step-count");
+            const caption = document.getElementById("dashboard-tour-caption");
+            const description = document.getElementById("dashboard-tour-description");
+            const backButton = document.getElementById("dashboard-tour-back");
+            const skipButton = document.getElementById("dashboard-tour-skip");
+            const nextButton = document.getElementById("dashboard-tour-next");
+            const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+            const storageKey = "portfolio-guided-tour-dismissed-v1";
+            const steps = [
+                {
+                    targetId: "tile-about",
+                    title: "Start here",
+                    description: "A quick introduction to how people, behaviour and organisations connect."
+                },
+                {
+                    targetId: "tile-projects",
+                    title: "My favourite project",
+                    description: "Follow the Game of Thrones network story from its clusters to informal influence at work."
+                },
+                {
+                    targetId: "tile-projects",
+                    title: "Try the experiment",
+                    description: "The Projects panel also includes a playful work-style quiz and an attrition risk explorer."
+                },
+                {
+                    targetId: "tile-contact",
+                    title: "Get in touch",
+                    description: "Connect about people analytics, research or a future collaboration."
+                }
+            ];
+            let currentStep = 0;
+            let dismissedThisPage = false;
+            let tourOpen = false;
+
+            function hasBeenDismissed() {
+                try {
+                    const value = window.localStorage.getItem(storageKey);
+                    return value === "completed" || value === "skipped";
+                } catch (error) {
+                    console.warn("The guided-tour preference could not be read from local storage.", error);
+                    return dismissedThisPage;
+                }
+            }
+
+            function rememberDismissal(value) {
+                dismissedThisPage = true;
+                try {
+                    window.localStorage.setItem(storageKey, value);
+                } catch (error) {
+                    console.warn("The guided-tour preference could not be saved to local storage.", error);
+                }
+            }
+
+            function updateSpotlight() {
+                if (!tourOpen) return;
+                const target = document.getElementById(steps[currentStep].targetId);
+                if (!target) return;
+                const rect = target.getBoundingClientRect();
+                const padding = 7;
+                const left = Math.max(4, rect.left - padding);
+                const top = Math.max(4, rect.top - padding);
+                spotlight.style.left = `${left}px`;
+                spotlight.style.top = `${top}px`;
+                spotlight.style.width = `${Math.max(1, Math.min(rect.width + padding * 2, window.innerWidth - left - 4))}px`;
+                spotlight.style.height = `${Math.max(1, Math.min(rect.height + padding * 2, window.innerHeight - top - 4))}px`;
+                dialog.classList.toggle("is-above", rect.top > window.innerHeight * 0.52);
+            }
+
+            function showStep(index) {
+                currentStep = index;
+                const step = steps[currentStep];
+                const target = document.getElementById(step.targetId);
+                if (!target) {
+                    console.error(`Guided-tour target #${step.targetId} was not found.`);
+                    closeTour();
+                    trigger.focus();
+                    return;
+                }
+
+                stepCount.textContent = `Step ${currentStep + 1} of ${steps.length}`;
+                caption.textContent = step.title;
+                description.textContent = step.description;
+                backButton.disabled = currentStep === 0;
+                nextButton.textContent = currentStep === steps.length - 1 ? "Finish tour" : "Next";
+                target.scrollIntoView({ block: "center", behavior: reducedMotion.matches ? "auto" : "smooth" });
+                requestAnimationFrame(updateSpotlight);
+            }
+
+            function startTour() {
+                if (tourOpen || hasBeenDismissed()) return;
+                tourOpen = true;
+                overlay.hidden = false;
+                document.body.classList.add("dashboard-tour-open");
+                trigger.setAttribute("aria-expanded", "true");
+                window.addEventListener("resize", updateSpotlight);
+                window.addEventListener("scroll", updateSpotlight, { passive: true });
+                showStep(0);
+                nextButton.focus();
+            }
+
+            function closeTour() {
+                tourOpen = false;
+                overlay.hidden = true;
+                document.body.classList.remove("dashboard-tour-open");
+                trigger.setAttribute("aria-expanded", "false");
+                dialog.classList.remove("is-above");
+                window.removeEventListener("resize", updateSpotlight);
+                window.removeEventListener("scroll", updateSpotlight);
+            }
+
+            function endTour(result) {
+                rememberDismissal(result);
+                closeTour();
+                trigger.hidden = true;
+                const firstTile = document.getElementById("tile-about");
+                if (firstTile) firstTile.focus();
+            }
+
+            function trapTab(event) {
+                const buttons = Array.from(dialog.querySelectorAll("button:not([disabled])"));
+                if (!buttons.length) {
+                    event.preventDefault();
+                    dialog.focus();
+                    return;
+                }
+                const first = buttons[0];
+                const last = buttons[buttons.length - 1];
+                if (event.shiftKey && (document.activeElement === first || !dialog.contains(document.activeElement))) {
+                    event.preventDefault();
+                    last.focus();
+                } else if (!event.shiftKey && (document.activeElement === last || !dialog.contains(document.activeElement))) {
+                    event.preventDefault();
+                    first.focus();
+                }
+            }
+
+            trigger.hidden = hasBeenDismissed();
+            trigger.addEventListener("click", startTour);
+            backButton.addEventListener("click", () => {
+                if (currentStep > 0) showStep(currentStep - 1);
+            });
+            nextButton.addEventListener("click", () => {
+                if (currentStep < steps.length - 1) showStep(currentStep + 1);
+                else endTour("completed");
+            });
+            skipButton.addEventListener("click", () => endTour("skipped"));
+
+            document.addEventListener("keydown", event => {
+                if (!tourOpen) return;
+                if (event.key === "Escape") {
+                    event.preventDefault();
+                    event.stopImmediatePropagation();
+                    endTour("skipped");
+                } else if (event.key === "ArrowRight") {
+                    event.preventDefault();
+                    if (currentStep < steps.length - 1) showStep(currentStep + 1);
+                } else if (event.key === "ArrowLeft") {
+                    event.preventDefault();
+                    if (currentStep > 0) showStep(currentStep - 1);
+                } else if (event.key === "Tab") {
+                    trapTab(event);
+                }
+            }, true);
+        })();
+    </script>
     <script src="./assets/js/fun.js" defer></script>
 
 </body>
