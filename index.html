@@ -344,6 +344,11 @@
             line-height: 1.5;
         }
 
+        .hero .hero-proof-line {
+            margin-top: -8px;
+            font-size: 13px;
+        }
+
         /* Introduction with headshot */
         .hero-inner {
             display: grid;
@@ -645,6 +650,46 @@
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
             gap: 24px;
+        }
+
+        .project-directory {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 14px;
+            margin: 24px 0 30px;
+        }
+
+        .project-directory-link {
+            display: block;
+            padding: 18px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: var(--surface);
+            color: var(--body-text);
+            text-decoration: none;
+            box-shadow: var(--card-shadow);
+            transition: border-color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+        }
+
+        .project-directory-link:hover,
+        .project-directory-link:focus-visible {
+            border-color: var(--blue);
+            transform: translateY(-2px);
+            box-shadow: var(--card-shadow-hover);
+        }
+
+        .project-directory-link h3 {
+            margin: 7px 0;
+            color: var(--heading);
+            font-family: Georgia, serif;
+            font-size: 19px;
+            font-weight: normal;
+        }
+
+        .project-directory-link p {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.5;
         }
 
         .project-card {
@@ -2648,7 +2693,7 @@
                     People Analytics · Psychology · Organisational Behaviour · Research
                 </p>
 
-                <h1>Understanding people. Exploring data. Creating impact.</h1>
+                <h1>People analytics grounded in psychology and behavioural research.</h1>
 
                 <p class="hero-typing">
                     Explore <span id="typing-phrase" aria-hidden="true"><span class="typing-text">People Analytics</span><span class="typing-reserve">People Analytics</span></span><span class="typing-cursor" aria-hidden="true"></span>
@@ -2656,15 +2701,19 @@
                 </p>
 
                 <p>
-                    Hello, I'm Padget Callan, a postgraduate student at
-                    UCL studying People Analytics and Human-Centric
-                    Management, with an academic background in psychology.
+                    I'm Padget Callan, a UCL MSc student with a psychology
+                    background and experience in behavioural research,
+                    student development and healthcare admissions. I turn
+                    structured evidence into practical, people-focused insights.
                 </p>
 
                 <div class="hero-credentials" aria-label="Academic background">
                     <span>MSc People Analytics and Human-Centric Management · UCL</span>
                     <span>BS Psychology · Washington State University</span>
                 </div>
+                <p class="hero-proof-line">
+                    Workshops for 80+ students · Supported admissions growth from 30 to 128 residents
+                </p>
 
                 <div class="hero-actions">
                     <a class="hero-link" href="#about">Discover my work ↓</a>
@@ -2824,7 +2873,7 @@
                     <div class="card">
                         <h3>University College London</h3>
                         <p class="subtitle">
-                            MSc People Analytics and Human-Centric Management
+                            MSc People Analytics and Human-Centric Management · Expected 2027
                         </p>
                         <p>
                             Postgraduate study exploring people analytics,
@@ -2854,46 +2903,60 @@
 
                 <div class="card-grid experience-grid">
                     <div class="card">
+                        <h3>Admissions Assistant</h3>
+                        <p class="subtitle">Bellevue Post Acute · Aug 2025–Sep 2026</p>
+                        <p>
+                            Supported admissions operations during facility
+                            growth from 30 to 128 residents, helping reach full
+                            census within one year. Coordinated workflows,
+                            documentation and insurance requirements, and led
+                            tours for prospective residents and families.
+                        </p>
+                    </div>
+
+                    <div class="card">
                         <h3>Academic Success Coach</h3>
                         <p class="subtitle">
-                            Academic Success and Career Center · WSU
+                            Academic Success and Career Center · WSU · Aug 2024–Jul 2025
                         </p>
                         <p>
-                            Designed and delivered workshops, redesigned
-                            online academic seminars and created student
-                            learning resources. Provided individualized
-                            academic support, communicating practical
-                            strategies and resources.
-                        </p>
-                    </div>
-
-                    <div class="card">
-                        <h3>Admissions Assistant</h3>
-                        <p class="subtitle">Bellevue Post Acute</p>
-                        <p>
-                            Coordinated patient documentation, insurance
-                            requirements and admissions operations as census
-                            grew from 30 to 128 in one year.
-                        </p>
-                    </div>
-
-                    <div class="card">
-                        <h3>Undergraduate Research Assistant</h3>
-                        <p class="subtitle">Psychology · WSU</p>
-                        <p>
-                            Collected data for behavioural and cross-cultural
-                            research using structured protocols, maintaining
-                            data integrity throughout.
+                            Observed and reviewed 200+ academic-support
+                            meetings to identify students needing targeted
+                            follow-up, then provided consistent, goal-focused
+                            coaching. Students valued the check-ins and the
+                            support in meeting academic, personal, or
+                            professional goals.
                         </p>
                     </div>
 
                     <div class="card">
                         <h3>Undergraduate Teaching Assistant</h3>
-                        <p class="subtitle">Psychology · WSU</p>
+                        <p class="subtitle">Psychology · WSU · Spring 2024–Spring 2025</p>
                         <p>
-                            Supported undergraduate psychology teaching and
-                            evaluated evidence-based training programmes for
-                            a psychology practicum.
+                            Supported three Psychology courses serving 300+
+                            students by creating in-class demonstrations and
+                            course materials, holding office hours, and grading
+                            exams and assignments. Created a Paperclip Test
+                            activity for Dr. Lisa Fournier's course and an
+                            internship resource for Assistant Professor Luke
+                            Huckaby's course; completed grading accurately and
+                            on time with actionable feedback.
+                        </p>
+                    </div>
+
+                    <div class="card">
+                        <h3>Undergraduate Research Assistant</h3>
+                        <p class="subtitle">
+                            Attention, Perception &amp; Performance Lab · WSU · Fall 2023–Spring 2024
+                        </p>
+                        <p>
+                            Supported two behavioural studies over an
+                            academic year: administered personality and
+                            decision-making tasks for one study, and guided
+                            participants through eye-tracking sessions for the
+                            precrastination study. Findings from the
+                            precrastination study were presented at WSU SURCA
+                            and in Caroline Schutz's Honors thesis defense.
                         </p>
                     </div>
                 </div>
@@ -2910,6 +2973,24 @@
                     techniques can reveal patterns, relationships
                     and insights.
                 </p>
+
+                <nav class="project-directory" aria-label="Jump to a project">
+                    <a class="project-directory-link" href="#network-story">
+                        <span class="section-label">Case study</span>
+                        <h3>Network analysis</h3>
+                        <p>Map 107 characters and 352 relationships; explore communities, bridges and centrality.</p>
+                    </a>
+                    <a class="project-directory-link" href="#work-style-quiz">
+                        <span class="section-label">Interactive quiz</span>
+                        <h3>What's your work style?</h3>
+                        <p>Try eight sliders across five simplified traits, with clear limits on interpretation.</p>
+                    </a>
+                    <a class="project-directory-link" href="#attrition-explorer">
+                        <span class="section-label">Synthetic model demo</span>
+                        <h3>Attrition Risk Explorer</h3>
+                        <p>Adjust five factors and inspect a logistic-regression estimate and factor contributions.</p>
+                    </a>
+                </nav>
 
                 <div class="project-grid">
                     <article class="project-card" data-palette-kind="Project" data-palette-target="network-story" data-palette-keywords="Game of Thrones character relationships network analysis D3 centrality bridges clusters data visualisation">
@@ -3266,32 +3347,36 @@
                             <dl class="research-contribution-details">
                                 <div>
                                     <dt>My role</dt>
-                                    <dd>Undergraduate Research Assistant in Dr. Lisa Fournier's <a href="https://labs.wsu.edu/attention-perception-performance/research/" target="_blank" rel="noopener noreferrer">Attention, Perception, and Performance Lab at WSU</a>.</dd>
+                                    <dd>Undergraduate Research Assistant in Dr. Lisa Fournier's <a href="https://labs.wsu.edu/attention-perception-performance/research/" target="_blank" rel="noopener noreferrer">Attention, Perception, and Performance Lab at WSU</a> (Fall 2023–Spring 2024). Supported structured procedures and participant-facing data collection.</dd>
                                 </div>
                                 <div>
                                     <dt>Methods</dt>
-                                    <dd>Examined precrastination in pregnant and non-pregnant women, comparing decisions involving cognitive and physical effort.</dd>
+                                    <dd>The study examined precrastination in pregnant and non-pregnant women, comparing decisions involving cognitive and physical effort.</dd>
                                 </div>
                                 <div>
                                     <dt>Outcome</dt>
-                                    <dd>Project findings were presented at WSU SURCA and in an Honors thesis. <a href="https://www.linkedin.com/posts/caroline-schutz-a75b751ba_undergraduateresearch-honorsthesisdefense-ugcPost-7181735386275098625-m3kc/" target="_blank" rel="noopener noreferrer">Project post ↗</a></dd>
+                                    <dd>Project researcher Caroline Schutz presented findings at WSU SURCA and defended an Honors thesis. <a href="https://www.linkedin.com/posts/caroline-schutz-a75b751ba_undergraduateresearch-honorsthesisdefense-ugcPost-7181735386275098625-m3kc/" target="_blank" rel="noopener noreferrer">Project post ↗</a></dd>
                                 </div>
                             </dl>
                         </li>
                         <li>
-                            <h4>Global research on decision-making and cheating</h4>
+                            <h4>Global Study on Decision-Making, Personality, and Cheating</h4>
                             <dl class="research-contribution-details">
                                 <div>
                                     <dt>My role</dt>
-                                    <dd>Undergraduate Research Assistant in Dr. Lisa Fournier's Attention, Perception, and Performance Lab at WSU.</dd>
+                                    <dd>Undergraduate Research Assistant in Dr. Lisa Fournier's Attention, Perception, and Performance Lab at WSU (Fall 2023–Spring 2024).</dd>
                                 </div>
                                 <div>
                                     <dt>Methods</dt>
-                                    <dd>Contributed to global research examining decision-making in situations involving opportunities to cheat. [Add specific methods or tasks.]</dd>
+                                    <dd>Recruited college-student participants, administered a computer-based decision-making task and personality test, and recorded data in Excel. Participants also completed a short questionnaire at the start of the study.</dd>
+                                </div>
+                                <div>
+                                    <dt>Participants</dt>
+                                    <dd>Approximately 50 participants (estimate).</dd>
                                 </div>
                                 <div>
                                     <dt>Outcome</dt>
-                                    <dd>[Add key findings, publication, or project outcome.]</dd>
+                                    <dd>No formal results were shared.</dd>
                                 </div>
                             </dl>
                         </li>
