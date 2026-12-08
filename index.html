@@ -7,6 +7,7 @@
     <meta name="description" content="Padget Callan's portfolio in People Analytics, psychology and organisational behaviour, featuring research experience and data visualisation.">
     <meta name="robots" content="index,follow">
     <link rel="canonical" href="https://pecallan.github.io/">
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg">
     <meta name="theme-color" content="#172b46">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Padget Callan | People Analytics &amp; Psychology">
@@ -26,6 +27,7 @@
             "@context": "https://schema.org",
             "@type": "Person",
             "name": "Padget Callan",
+            "email": "padgetcallan@gmail.com",
             "url": "https://pecallan.github.io/",
             "description": "People Analytics, psychology, organisational behaviour and research.",
             "sameAs": [
@@ -850,12 +852,98 @@
 
         .contact-actions {
             display: flex;
+            align-items: center;
             flex-wrap: wrap;
             gap: 12px;
         }
 
+        .contact-email-group {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px 10px;
+        }
+
+        .contact-email-link {
+            gap: 8px;
+        }
+
+        .contact-email-link svg {
+            width: 16px;
+            height: 16px;
+            flex: 0 0 auto;
+        }
+
+        .contact-email-address {
+            color: var(--body-text);
+            font-size: 13px;
+            overflow-wrap: anywhere;
+        }
+
+        .contact-email-copy {
+            border: 0;
+            border-radius: 5px;
+            background: var(--navy);
+            color: white;
+            cursor: pointer;
+            font: inherit;
+            font-size: 12px;
+            font-weight: bold;
+            padding: 8px 10px;
+            transition: background-color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+        }
+
+        .contact-email-copy:hover,
+        .contact-email-copy:focus-visible {
+            background: var(--button-hover);
+            transform: translateY(-1px);
+            box-shadow: 0 5px 12px rgba(23, 43, 70, 0.16);
+        }
+
         .research-block + .research-block {
             margin-top: 34px;
+        }
+
+        .research-contribution-list {
+            display: grid;
+            gap: 14px;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .research-contribution-list > li {
+            padding: 19px 21px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: var(--surface);
+            box-shadow: var(--card-shadow);
+        }
+
+        .research-contribution-list h4 {
+            margin-bottom: 12px;
+            color: var(--heading);
+            font-family: Georgia, serif;
+            font-size: 17px;
+            font-weight: normal;
+        }
+
+        .research-contribution-details {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px 20px;
+        }
+
+        .research-contribution-details dt {
+            margin-bottom: 2px;
+            color: var(--heading);
+            font-size: 11px;
+            font-weight: bold;
+        }
+
+        .research-contribution-details dd {
+            color: var(--muted);
+            font-size: 12px;
         }
 
         /* Network scrollytelling */
@@ -2367,6 +2455,10 @@
                 grid-template-columns: minmax(0, 1fr);
             }
 
+            .research-contribution-details {
+                grid-template-columns: minmax(0, 1fr);
+            }
+
             .dashboard-tile-grid {
                 grid-template-columns: minmax(0, 1fr);
                 grid-auto-rows: minmax(135px, auto);
@@ -2854,7 +2946,7 @@
                             <div class="network-project-links">
                                 <a class="project-link" href="#network-story">Scroll through the story ↓</a>
                                 <a class="project-link"
-                                   href="./charts/network%20(3).html"
+                                   href="./charts/got-network.html"
                                    target="_blank"
                                    rel="noopener noreferrer">
                                     Open original interactive chart ↗
@@ -3167,28 +3259,43 @@
                 </div>
 
                 <div class="research-block">
-                    <h3 class="research-heading">Research Experience</h3>
-                    <div class="card-grid">
-                        <article class="card">
-                            <h3>Undergraduate Research Assistant</h3>
-                            <p class="subtitle">Psychology · WSU</p>
-                            <p>
-                                Supported behavioural and cross-cultural
-                                research by collecting data under structured
-                                protocols and maintaining data integrity.
-                            </p>
-                        </article>
-
-                        <article class="card">
-                            <h3>Undergraduate Teaching Assistant</h3>
-                            <p class="subtitle">Psychology · WSU</p>
-                            <p>
-                                Supported undergraduate psychology teaching
-                                and evaluated evidence-based training
-                                programmes for a psychology practicum.
-                            </p>
-                        </article>
-                    </div>
+                    <h3 class="research-heading">Research I've contributed to</h3>
+                    <ul class="research-contribution-list">
+                        <li>
+                            <h4>Precrastination and effort-based decision-making</h4>
+                            <dl class="research-contribution-details">
+                                <div>
+                                    <dt>My role</dt>
+                                    <dd>Undergraduate Research Assistant in Dr. Lisa Fournier's <a href="https://labs.wsu.edu/attention-perception-performance/research/" target="_blank" rel="noopener noreferrer">Attention, Perception, and Performance Lab at WSU</a>.</dd>
+                                </div>
+                                <div>
+                                    <dt>Methods</dt>
+                                    <dd>Examined precrastination in pregnant and non-pregnant women, comparing decisions involving cognitive and physical effort.</dd>
+                                </div>
+                                <div>
+                                    <dt>Outcome</dt>
+                                    <dd>Project findings were presented at WSU SURCA and in an Honors thesis. <a href="https://www.linkedin.com/posts/caroline-schutz-a75b751ba_undergraduateresearch-honorsthesisdefense-ugcPost-7181735386275098625-m3kc/" target="_blank" rel="noopener noreferrer">Project post ↗</a></dd>
+                                </div>
+                            </dl>
+                        </li>
+                        <li>
+                            <h4>Global research on decision-making and cheating</h4>
+                            <dl class="research-contribution-details">
+                                <div>
+                                    <dt>My role</dt>
+                                    <dd>Undergraduate Research Assistant in Dr. Lisa Fournier's Attention, Perception, and Performance Lab at WSU.</dd>
+                                </div>
+                                <div>
+                                    <dt>Methods</dt>
+                                    <dd>Contributed to global research examining decision-making in situations involving opportunities to cheat. [Add specific methods or tasks.]</dd>
+                                </div>
+                                <div>
+                                    <dt>Outcome</dt>
+                                    <dd>[Add key findings, publication, or project outcome.]</dd>
+                                </div>
+                            </dl>
+                        </li>
+                    </ul>
                 </div>
 
                 <div class="research-block">
@@ -3251,7 +3358,7 @@
                             Completed 18 November 2026 · 4 hours<br>
                             Statement of Accomplishment #50,631,372
                         </p>
-                        <a class="project-link" href="./certifications/Intermediate_Python_Certicate.pdf" target="_blank" rel="noopener">View Certificate ↗</a>
+                        <a class="project-link" href="./certifications/Intermediate_Python_Certificate.pdf" target="_blank" rel="noopener">View Certificate ↗</a>
                     </article>
                 </div>
                 <p class="certification-profile">
@@ -3266,13 +3373,35 @@
                 <p class="section-label">09 / Contact</p>
                 <h2>Let's connect</h2>
                 <p class="section-intro">
-                    Recruiters, researchers and potential collaborators
-                    are welcome to get in touch. I would be glad to
-                    connect about People Analytics, workplace behaviour
-                    and evidence-informed organisational research.
+                    Interested in people analytics, research or just want to say hello? I'd love to hear from you.
                 </p>
 
                 <div class="contact-actions">
+                    <div class="contact-email-group">
+                        <a class="project-link contact-email-link"
+                           id="contact-email-link"
+                           aria-label="Email Padget Callan"
+                           data-palette-action="email"
+                           data-palette-label="Email me">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                                <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+                                <path d="m3 7 9 6 9-6"></path>
+                            </svg>
+                            <span>Email me</span>
+                        </a>
+                        <span class="contact-email-address"
+                              id="contact-email-address"
+                              data-email-user="padgetcallan"
+                              data-email-domain="gmail.com"></span>
+                        <button class="contact-email-copy"
+                                id="contact-email-copy"
+                                type="button"
+                                aria-label="Copy Padget Callan's email address">
+                            <span id="contact-email-copy-label">Copy</span>
+                        </button>
+                        <span class="visually-hidden" id="contact-email-copy-status" role="status" aria-live="polite" aria-atomic="true"></span>
+                        <noscript><span>padgetcallan [at] gmail [dot] com</span></noscript>
+                    </div>
                     <a class="project-link"
                        href="https://www.linkedin.com/in/padget-callan/"
                        target="_blank"
@@ -3281,15 +3410,80 @@
                        data-palette-label="Open LinkedIn"
                        data-palette-keywords="profile social network">LinkedIn ↗</a>
                     <a class="project-link"
-                       href="mailto:padgetcallan@gmail.com"
-                       data-palette-action="email"
-                       data-palette-label="Email me">Email me ↗</a>
-                    <a class="project-link"
                        href="https://github.com/pecallan"
                        target="_blank"
                        rel="noopener noreferrer">GitHub ↗</a>
                 </div>
             </div>
+            <script>
+                (() => {
+                    const addressElement = document.getElementById("contact-email-address");
+                    const emailLink = document.getElementById("contact-email-link");
+                    const copyButton = document.getElementById("contact-email-copy");
+                    const copyLabel = document.getElementById("contact-email-copy-label");
+                    const copyStatus = document.getElementById("contact-email-copy-status");
+                    const email = `${addressElement.dataset.emailUser}@${addressElement.dataset.emailDomain}`;
+
+                    addressElement.textContent = email;
+                    emailLink.href = `mailto:${email}?subject=${encodeURIComponent("Hello from your website")}`;
+
+                    function legacyCopy(text) {
+                        const field = document.createElement("textarea");
+                        const activeElement = document.activeElement;
+                        field.value = text;
+                        field.setAttribute("readonly", "");
+                        field.style.position = "fixed";
+                        field.style.opacity = "0";
+                        document.body.appendChild(field);
+                        try {
+                            field.select();
+                            return document.execCommand("copy");
+                        } finally {
+                            field.remove();
+                            if (activeElement instanceof HTMLElement) {
+                                activeElement.focus();
+                            }
+                        }
+                    }
+
+                    let resetCopyLabel;
+                    copyButton.addEventListener("click", async () => {
+                        window.clearTimeout(resetCopyLabel);
+                        copyLabel.textContent = "Copy";
+                        copyStatus.textContent = "";
+                        let copied = false;
+
+                        if (navigator.clipboard && window.isSecureContext) {
+                            try {
+                                await navigator.clipboard.writeText(email);
+                                copied = true;
+                            } catch (error) {
+                                console.warn("Clipboard API failed; trying the compatibility fallback.", error);
+                            }
+                        }
+
+                        if (!copied) {
+                            try {
+                                copied = legacyCopy(email);
+                            } catch (error) {
+                                console.warn("The compatibility clipboard fallback failed.", error);
+                            }
+                        }
+
+                        if (!copied) {
+                            copyStatus.textContent = "Copy isn't available. Select the email address to copy it.";
+                            return;
+                        }
+
+                        copyLabel.textContent = "Copied ✓";
+                        copyStatus.textContent = "Email address copied to clipboard.";
+                        resetCopyLabel = window.setTimeout(() => {
+                            copyLabel.textContent = "Copy";
+                            copyStatus.textContent = "";
+                        }, 2000);
+                    });
+                })();
+            </script>
         </section>
 
     </main>
